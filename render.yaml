@@ -1,0 +1,46 @@
+# Elaura by Elaf — backend on Render (Blueprint)
+# In Render: New -> Blueprint -> connect kaleemgujjar07/ELAURA.
+# Render reads this file, so root directory, build/start commands and
+# environment variable names are already set. You only paste the secret
+# values (marked sync: false) into Render — never into chat or Git.
+services:
+  - type: web
+    name: elaura-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: ORIGIN
+        value: https://elaurabyelaf.pk
+      - key: PRODUCTION
+        value: "true"
+      - key: PUBLIC_BASE_URL
+        value: https://api.elaurabyelaf.pk
+      - key: LOGIN_TOKEN_EXPIRATION
+        value: 30d
+      - key: PASSWORD_RESET_TOKEN_EXPIRATION
+        value: 1h
+      - key: OTP_EXPIRATION_TIME
+        value: "300000"
+      - key: COOKIE_EXPIRATION_DAYS
+        value: "30"
+      # Render generates this once — no need to invent a secret yourself.
+      - key: SECRET_KEY
+        generateValue: true
+      # Paste these in Render only, from Atlas / Cloudinary / Gmail.
+      - key: MONGO_URI
+        sync: false
+      - key: EMAIL
+        sync: false
+      - key: PASSWORD
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
