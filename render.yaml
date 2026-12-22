@@ -15,7 +15,7 @@ services:
     healthCheckPath: /
     envVars:
       - key: ORIGIN
-        value: https://elaurabyelaf.pk
+        value: https://elaurabyelaf.pk,https://www.elaurabyelaf.pk
       - key: PRODUCTION
         value: "true"
       - key: PUBLIC_BASE_URL

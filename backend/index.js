@@ -26,7 +26,11 @@ connectToDB()
 
 
 // middlewares
-server.use(cors({origin:process.env.ORIGIN,credentials:true,exposedHeaders:['X-Total-Count'],methods:['GET','POST','PATCH','DELETE']}))
+// ORIGIN may list several site addresses, comma-separated
+// (e.g. https://elaurabyelaf.pk,https://www.elaurabyelaf.pk).
+// The first one is also used for password-reset links.
+const allowedOrigins=(process.env.ORIGIN||'').split(',').map((o)=>o.trim()).filter(Boolean)
+server.use(cors({origin:allowedOrigins.length?allowedOrigins:process.env.ORIGIN,credentials:true,exposedHeaders:['X-Total-Count'],methods:['GET','POST','PATCH','DELETE']}))
 server.use(express.json())
 server.use(cookieParser())
 server.use(morgan("tiny"))
