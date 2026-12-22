@@ -44,3 +44,8 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+      - key: ADMIN_EMAIL
+        value: elaurabyelaf@gmail.com
+      # Your chosen admin-panel password — paste in Render only, never in chat.
+      - key: ADMIN_PASSWORD
+        sync: false

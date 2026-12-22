@@ -3,13 +3,12 @@ const {seedBrand}=require("./Brand")
 const {seedCategory}=require("./Category")
 const {seedProduct}=require("./Product")
 const {seedUser}=require("./User")
-const {seedAddress}=require("./Address")
-const {seedWishlist}=require("./Wishlist")
-const {seedCart}=require("./Cart")
-const {seedReview}=require("./Review")
-const {seedOrder}=require("./Order")
 const {connectToDB}=require("../database/db")
 
+// WARNING: run this once, before launch, against a fresh database.
+// Every seed step clears its collection first, so running it again on the
+// live store would wipe real products, users and orders.
+// Demo addresses/carts/wishlists/orders are intentionally not seeded.
 const seedData=async()=>{
     try {
         await connectToDB()
@@ -22,11 +21,6 @@ const seedData=async()=>{
         await seedCategory()
         await seedProduct()
         await seedUser()
-        await seedAddress()
-        await seedWishlist()
-        await seedCart()
-        await seedReview()
-        await seedOrder()
 
         console.log('Seed completed..');
     } catch (error) {
