@@ -21,6 +21,7 @@ import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined
 import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import { selectProductIsFilterOpen, toggleFilters } from '../../products/ProductSlice';
 import { BrandLogo } from '../../../assets/BrandLogo';
+import { DISPLAY_PHONE } from '../../../constants';
 
 export const Navbar = ({ isProductList = false }) => {
   const [anchorElUser, setAnchorElUser] = React.useState(null);
@@ -66,8 +67,8 @@ export const Navbar = ({ isProductList = false }) => {
       {/* Top Store Announcement Bar */}
       <Box
         sx={{
-          backgroundColor: '#0B3B24',
-          color: '#FAF9F6',
+          backgroundColor: '#4A192C',
+          color: '#FAF7F4',
           py: 0.6,
           px: 2,
           textAlign: 'center',
@@ -76,7 +77,7 @@ export const Navbar = ({ isProductList = false }) => {
           letterSpacing: '0.04rem',
         }}
       >
-        🚚 Free Delivery • Cash on Delivery (COD) Available • WhatsApp Orders: +92 322 1122874
+        ✨ Free Delivery Above Rs. 3,500 • Cash on Delivery (COD) Available • WhatsApp Orders: {DISPLAY_PHONE}
       </Box>
 
       <AppBar
@@ -105,15 +106,15 @@ export const Navbar = ({ isProductList = false }) => {
             {/* Filter Button on Product List Page */}
             {isProductList && (
               <Tooltip title="Filter Products">
-                <IconButton onClick={handleToggleFilters} size="small" sx={{ color: '#0B3B24' }}>
-                  <TuneIcon sx={{ color: isProductFilterOpen ? '#D4AF37' : '#0B3B24' }} />
+                <IconButton onClick={handleToggleFilters} size="small" sx={{ color: '#4A192C' }}>
+                  <TuneIcon sx={{ color: isProductFilterOpen ? '#C89B3C' : '#4A192C' }} />
                 </IconButton>
               </Tooltip>
             )}
 
             {/* Wishlist */}
             <Tooltip title="Wishlist">
-              <IconButton component={Link} to="/wishlist" size="small" sx={{ color: '#0B3B24' }}>
+              <IconButton component={Link} to="/wishlist" size="small" sx={{ color: '#4A192C' }}>
                 <Badge badgeContent={wishlistItems.length} color="secondary">
                   <FavoriteBorderIcon fontSize={isMobile ? 'medium' : 'large'} />
                 </Badge>
@@ -122,7 +123,7 @@ export const Navbar = ({ isProductList = false }) => {
 
             {/* Cart */}
             <Tooltip title="Bag">
-              <IconButton component={Link} to="/cart" size="small" sx={{ color: '#0B3B24' }}>
+              <IconButton component={Link} to="/cart" size="small" sx={{ color: '#4A192C' }}>
                 <Badge badgeContent={cartItems.length} color="secondary">
                   <ShoppingBagOutlinedIcon fontSize={isMobile ? 'medium' : 'large'} />
                 </Badge>
@@ -138,8 +139,8 @@ export const Navbar = ({ isProductList = false }) => {
                       sx={{
                         width: 34,
                         height: 34,
-                        bgcolor: '#0B3B24',
-                        color: '#D4AF37',
+                        bgcolor: '#4A192C',
+                        color: '#C89B3C',
                         fontWeight: 600,
                         fontSize: '0.9rem',
                       }}
@@ -159,7 +160,7 @@ export const Navbar = ({ isProductList = false }) => {
                   onClose={handleCloseUserMenu}
                 >
                   <Box sx={{ px: 2, py: 1, borderBottom: '1px solid #eee' }}>
-                    <Typography variant="body2" fontWeight={600} color="#0B3B24">
+                    <Typography variant="body2" fontWeight={600} color="#4A192C">
                       {userInfo?.name || 'Customer'}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -170,8 +171,8 @@ export const Navbar = ({ isProductList = false }) => {
                         <Typography
                           variant="caption"
                           sx={{
-                            bgcolor: '#0B3B24',
-                            color: '#D4AF37',
+                            bgcolor: '#4A192C',
+                            color: '#C89B3C',
                             px: 1,
                             py: 0.2,
                             borderRadius: '4px',
@@ -191,7 +192,7 @@ export const Navbar = ({ isProductList = false }) => {
                       component={Link}
                       to={setting.to}
                     >
-                      <Typography sx={{ color: '#1A2520', fontSize: '0.9rem' }}>
+                      <Typography sx={{ color: '#23141B', fontSize: '0.9rem' }}>
                         {setting.name}
                       </Typography>
                     </MenuItem>
@@ -207,14 +208,14 @@ export const Navbar = ({ isProductList = false }) => {
                   variant="outlined"
                   size="small"
                   sx={{
-                    borderColor: '#0B3B24',
-                    color: '#0B3B24',
+                    borderColor: '#4A192C',
+                    color: '#4A192C',
                     fontWeight: 600,
                     px: { xs: 1.2, sm: 2 },
                     fontSize: { xs: '0.75rem', sm: '0.85rem' },
                     '&:hover': {
-                      borderColor: '#0B3B24',
-                      backgroundColor: 'rgba(11, 59, 36, 0.05)',
+                      borderColor: '#4A192C',
+                      backgroundColor: 'rgba(74, 25, 44, 0.06)',
                     },
                   }}
                 >
@@ -227,13 +228,13 @@ export const Navbar = ({ isProductList = false }) => {
                   size="small"
                   sx={{
                     display: { xs: 'none', sm: 'inline-flex' },
-                    backgroundColor: '#0B3B24',
-                    color: '#FAF9F6',
+                    backgroundColor: '#4A192C',
+                    color: '#FAF7F4',
                     fontWeight: 600,
                     px: 2,
                     fontSize: '0.85rem',
                     '&:hover': {
-                      backgroundColor: '#062315',
+                      backgroundColor: '#320F1D',
                     },
                   }}
                 >

@@ -78,11 +78,11 @@ export const UserOrders = () => {
         <Stack width={is1200 ? '94%' : '60rem'} p={{ xs: 2, md: 4 }} mb={'5rem'}>
           {/* Heading */}
           <Stack direction={'row'} spacing={2} alignItems="center">
-            <IconButton component={Link} to={'/'} sx={{ color: '#0B3B24' }}>
+            <IconButton component={Link} to={'/'} sx={{ color: '#4A192C' }}>
               <ArrowBackIcon fontSize="large" />
             </IconButton>
             <Box>
-              <Typography variant="h4" fontWeight={700} color="#0B3B24">
+              <Typography variant="h4" fontWeight={700} color="#4A192C">
                 Your Order History
               </Typography>
               <Typography color={'text.secondary'}>
@@ -133,7 +133,7 @@ export const UserOrders = () => {
                         <Typography variant="caption" color="text.secondary">
                           TOTAL AMOUNT
                         </Typography>
-                        <Typography fontWeight={700} color="#0B3B24" fontSize="0.95rem">
+                        <Typography fontWeight={700} color="#4A192C" fontSize="0.95rem">
                           {STORE_CURRENCY} {order.total?.toLocaleString()}
                         </Typography>
                       </Box>
@@ -143,8 +143,8 @@ export const UserOrders = () => {
                       <Chip
                         label={order.status || 'Processing'}
                         sx={{
-                          backgroundColor: '#EAF5EC',
-                          color: '#0B3B24',
+                          backgroundColor: '#FDF6F8',
+                          color: '#4A192C',
                           fontWeight: 700,
                           fontSize: '0.8rem',
                         }}
@@ -194,7 +194,7 @@ export const UserOrders = () => {
                           component={Link}
                           to={`/product-details/${product.product?._id}`}
                           variant="outlined"
-                          sx={{ borderColor: '#0B3B24', color: '#0B3B24', fontSize: '0.8rem' }}
+                          sx={{ borderColor: '#4A192C', color: '#4A192C', fontSize: '0.8rem' }}
                         >
                           View Item
                         </Button>
@@ -207,17 +207,17 @@ export const UserOrders = () => {
             {/* No orders yet */}
             {(!orders || orders.length === 0) && (
               <Stack alignItems={'center'} spacing={2} py={8}>
-                <Typography variant="h6" color="#0B3B24" fontWeight={600}>
+                <Typography variant="h6" color="#4A192C" fontWeight={600}>
                   No orders placed yet
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Explore our luxury suits, unstitched collections, and fragrances.
+                  Explore our luxury women&apos;s handbags, evening clutches, and signature perfumes.
                 </Typography>
                 <Button
                   component={Link}
                   to="/"
                   variant="contained"
-                  sx={{ backgroundColor: '#0B3B24', mt: 2 }}
+                  sx={{ backgroundColor: '#4A192C', mt: 2 }}
                 >
                   Start Shopping
                 </Button>

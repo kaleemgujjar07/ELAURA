@@ -213,7 +213,7 @@ export const ProductList = () => {
           >
             <Stack mb={'5rem'}>
               <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
-                <Typography variant="h5" fontWeight={700} color="#0B3B24">
+                <Typography variant="h5" fontWeight={700} color="#4A192C">
                   Filter Collection
                 </Typography>
                 <IconButton onClick={handleFilterClose}>
@@ -224,7 +224,7 @@ export const ProductList = () => {
               {/* Category Filters */}
               <Accordion defaultExpanded elevation={0} sx={{ borderBottom: '1px solid #eee' }}>
                 <AccordionSummary expandIcon={<AddIcon />}>
-                  <Typography fontWeight={600} color="#0B3B24">
+                  <Typography fontWeight={600} color="#4A192C">
                     Categories
                   </Typography>
                 </AccordionSummary>
@@ -233,7 +233,7 @@ export const ProductList = () => {
                     {categories?.map((category) => (
                       <FormControlLabel
                         key={category._id}
-                        control={<Checkbox size="small" sx={{ color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }} />}
+                        control={<Checkbox size="small" sx={{ color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }} />}
                         label={category.name}
                         value={category._id}
                       />
@@ -246,8 +246,8 @@ export const ProductList = () => {
               {brands.length > 0 && (
                 <Accordion elevation={0} sx={{ borderBottom: '1px solid #eee' }}>
                   <AccordionSummary expandIcon={<AddIcon />}>
-                    <Typography fontWeight={600} color="#0B3B24">
-                      Brands / Lines
+                    <Typography fontWeight={600} color="#4A192C">
+                      Collections / Lines
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails sx={{ p: 1 }}>
@@ -255,7 +255,7 @@ export const ProductList = () => {
                       {brands?.map((brand) => (
                         <FormControlLabel
                           key={brand._id}
-                          control={<Checkbox size="small" sx={{ color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }} />}
+                          control={<Checkbox size="small" sx={{ color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }} />}
                           label={brand.name}
                           value={brand._id}
                         />
@@ -268,7 +268,7 @@ export const ProductList = () => {
           </motion.div>
 
           <Stack mb={'4rem'}>
-            {/* Banner Section - Ultra Luxury Men's Unstitched Suits */}
+            {/* Banner Section - ELAURA Women's Bags & Perfumes */}
             <Box sx={{ width: '100%', mb: { xs: 2, sm: 4 } }}>
               <ProductBanner />
             </Box>
@@ -286,13 +286,13 @@ export const ProductList = () => {
                   <Typography
                     variant="h4"
                     fontWeight={800}
-                    color="#111827"
+                    color="#23141B"
                     sx={{ fontSize: { xs: '1.4rem', sm: '1.8rem' }, fontFamily: "'Cinzel', serif" }}
                   >
-                    Men's Unstitched Fabrics
+                    Women&apos;s Bags &amp; Signature Perfumes
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Premium Fabric. Honest Price. • Wash & Wear, Boski & Giza Cotton • Free Delivery
+                    Effortless Elegance. Signature Scent. • Handbags, Clutches &amp; Eau de Parfum • Free Delivery Above Rs. 3,500
                   </Typography>
                 </Box>
 
@@ -324,7 +324,7 @@ export const ProductList = () => {
                       id={product._id}
                       title={product.title}
                       thumbnail={product.thumbnail}
-                      brand={product.brand?.name || 'AL-MURŪJ'}
+                      brand={product.brand?.name || 'ELAURA'}
                       price={product.price}
                       stockQuantity={product.stockQuantity}
                       handleAddRemoveFromWishlist={handleAddRemoveFromWishlist}
@@ -344,8 +344,8 @@ export const ProductList = () => {
                     shape="rounded"
                     sx={{
                       '& .Mui-selected': {
-                        backgroundColor: '#0B3B24 !important',
-                        color: '#FAF9F6',
+                        backgroundColor: '#4A192C !important',
+                        color: '#FAF7F4',
                       },
                     }}
                   />

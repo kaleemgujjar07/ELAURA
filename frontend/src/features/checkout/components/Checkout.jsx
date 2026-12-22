@@ -144,11 +144,11 @@ export const Checkout = () => {
         <Grid item xs={12} md={7} lg={7.5}>
           <Stack spacing={4}>
         <Stack direction="row" spacing={1} alignItems="center">
-          <IconButton component={Link} to="/cart" sx={{ color: '#0B3B24' }}>
+          <IconButton component={Link} to="/cart" sx={{ color: '#4A192C' }}>
             <ArrowBackIcon />
           </IconButton>
-          <Typography variant="h5" fontWeight={700} color="#0B3B24">
-            Delivery & Shipping Address
+          <Typography variant="h5" fontWeight={700} color="#4A192C">
+            Delivery &amp; Shipping Address
           </Typography>
         </Stack>
 
@@ -170,16 +170,16 @@ export const Checkout = () => {
                       borderRadius: '8px',
                       border:
                         selectedAddress?._id === address._id
-                          ? '2px solid #0B3B24'
+                          ? '2px solid #4A192C'
                           : '1px solid #EAE6DF',
                       backgroundColor:
-                        selectedAddress?._id === address._id ? '#F4F8F5' : '#FFFFFF',
+                        selectedAddress?._id === address._id ? '#FDF6F8' : '#FFFFFF',
                     }}
                   >
                     <Stack direction="row" alignItems="center" spacing={1} mb={1}>
                       <Radio
                         checked={selectedAddress?._id === address._id}
-                        sx={{ p: 0, color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }}
+                        sx={{ p: 0, color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }}
                       />
                       <Typography fontWeight={600} fontSize="0.95rem">
                         {address.type || 'Home'}
@@ -191,7 +191,7 @@ export const Checkout = () => {
                     <Typography variant="body2" color="text.secondary">
                       {address.city}, {address.state}, Pakistan
                     </Typography>
-                    <Typography variant="body2" fontWeight={600} color="#0B3B24" mt={0.5}>
+                    <Typography variant="body2" fontWeight={600} color="#4A192C" mt={0.5}>
                       📞 {address.phoneNumber}
                     </Typography>
                   </Paper>
@@ -211,7 +211,7 @@ export const Checkout = () => {
             backgroundColor: '#FFFFFF',
           }}
         >
-          <Typography variant="subtitle1" fontWeight={600} color="#0B3B24" mb={2}>
+          <Typography variant="subtitle1" fontWeight={600} color="#4A192C" mb={2}>
             {addresses.length > 0 ? '+ Add New Delivery Address' : 'Enter Your Delivery Address'}
           </Typography>
 
@@ -296,8 +296,8 @@ export const Checkout = () => {
                 type="submit"
                 variant="contained"
                 sx={{
-                  backgroundColor: '#0B3B24',
-                  '&:hover': { backgroundColor: '#062315' },
+                  backgroundColor: '#4A192C',
+                  '&:hover': { backgroundColor: '#320F1D' },
                 }}
               >
                 Save Address
@@ -316,7 +316,7 @@ export const Checkout = () => {
             backgroundColor: '#FFFFFF',
           }}
         >
-          <Typography variant="subtitle1" fontWeight={600} color="#0B3B24" mb={2}>
+          <Typography variant="subtitle1" fontWeight={600} color="#4A192C" mb={2}>
             Payment Method
           </Typography>
 
@@ -330,15 +330,15 @@ export const Checkout = () => {
                 p: 1.5,
                 borderRadius: '6px',
                 border:
-                  selectedPaymentMethod === 'COD' ? '2px solid #0B3B24' : '1px solid #EAE6DF',
-                backgroundColor: selectedPaymentMethod === 'COD' ? '#F4F8F5' : '#FFFFFF',
+                  selectedPaymentMethod === 'COD' ? '2px solid #4A192C' : '1px solid #EAE6DF',
+                backgroundColor: selectedPaymentMethod === 'COD' ? '#FDF6F8' : '#FFFFFF',
                 cursor: 'pointer',
               }}
             >
               <Radio
                 checked={selectedPaymentMethod === 'COD'}
                 value="COD"
-                sx={{ p: 0, mr: 1.5, color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }}
+                sx={{ p: 0, mr: 1.5, color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }}
               />
               <Box>
                 <Typography fontWeight={600} fontSize="0.95rem">
@@ -357,8 +357,8 @@ export const Checkout = () => {
                 p: 1.5,
                 borderRadius: '6px',
                 border:
-                  selectedPaymentMethod === 'JAZZCASH' ? '2px solid #0B3B24' : '1px solid #EAE6DF',
-                backgroundColor: selectedPaymentMethod === 'JAZZCASH' ? '#F4F8F5' : '#FFFFFF',
+                  selectedPaymentMethod === 'JAZZCASH' ? '2px solid #4A192C' : '1px solid #EAE6DF',
+                backgroundColor: selectedPaymentMethod === 'JAZZCASH' ? '#FDF6F8' : '#FFFFFF',
                 cursor: 'pointer',
               }}
             >
@@ -366,7 +366,7 @@ export const Checkout = () => {
                 <Radio
                   checked={selectedPaymentMethod === 'JAZZCASH'}
                   value="JAZZCASH"
-                  sx={{ p: 0, mr: 1.5, color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }}
+                  sx={{ p: 0, mr: 1.5, color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }}
                 />
                 <Box>
                   <Typography fontWeight={600} fontSize="0.95rem">
@@ -384,11 +384,11 @@ export const Checkout = () => {
                     mt: 1.5,
                     p: 1.5,
                     borderRadius: '6px',
-                    backgroundColor: '#FAF9F6',
+                    backgroundColor: '#FAF7F4',
                     border: '1px solid #DDD',
                   }}
                 >
-                  <Typography variant="body2" fontWeight={600} color="#0B3B24">
+                  <Typography variant="body2" fontWeight={600} color="#4A192C">
                     JazzCash / EasyPaisa Account:
                   </Typography>
                   <Typography variant="body2" color="text.primary">
@@ -410,15 +410,15 @@ export const Checkout = () => {
                 p: 1.5,
                 borderRadius: '6px',
                 border:
-                  selectedPaymentMethod === 'CARD' ? '2px solid #0B3B24' : '1px solid #EAE6DF',
-                backgroundColor: selectedPaymentMethod === 'CARD' ? '#F4F8F5' : '#FFFFFF',
+                  selectedPaymentMethod === 'CARD' ? '2px solid #4A192C' : '1px solid #EAE6DF',
+                backgroundColor: selectedPaymentMethod === 'CARD' ? '#FDF6F8' : '#FFFFFF',
                 cursor: 'pointer',
               }}
             >
               <Radio
                 checked={selectedPaymentMethod === 'CARD'}
                 value="CARD"
-                sx={{ p: 0, mr: 1.5, color: '#0B3B24', '&.Mui-checked': { color: '#0B3B24' } }}
+                sx={{ p: 0, mr: 1.5, color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }}
               />
               <Box>
                 <Typography fontWeight={600} fontSize="0.95rem">
@@ -437,7 +437,7 @@ export const Checkout = () => {
     {/* Right Column: Order Summary & Place Order Button */}
     <Grid item xs={12} md={5} lg={4.5}>
       <Stack spacing={2.5} sx={{ position: { md: 'sticky' }, top: { md: '80px' } }}>
-        <Typography variant="h5" fontWeight={700} color="#0B3B24">
+        <Typography variant="h5" fontWeight={700} color="#4A192C">
           Order Summary
         </Typography>
 
@@ -451,11 +451,11 @@ export const Checkout = () => {
           size="large"
           sx={{
             height: '52px',
-            backgroundColor: '#0B3B24',
-            color: '#FAF9F6',
+            backgroundColor: '#4A192C',
+            color: '#FAF7F4',
             fontWeight: 700,
             fontSize: '1rem',
-            '&:hover': { backgroundColor: '#062315' },
+            '&:hover': { backgroundColor: '#320F1D' },
           }}
         >
           {selectedPaymentMethod === 'COD'
@@ -464,7 +464,7 @@ export const Checkout = () => {
         </LoadingButton>
 
         <Typography variant="caption" color="text.secondary" textAlign="center">
-          🔒 Safe & secure order processing • 100% Guaranteed fabric quality
+          🔒 Safe &amp; secure order processing • 100% Authentic ELAURA quality
         </Typography>
       </Stack>
     </Grid>

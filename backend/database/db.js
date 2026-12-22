@@ -12,9 +12,9 @@ try {
 exports.connectToDB = async () => {
   try {
     const mongoUri =
-      process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/almuruj_lifestyle';
+      process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/elaura';
     await mongoose.connect(mongoUri);
-    console.log('✅ MongoDB Database connected successfully ~ Al-Murūj Lifestyle');
+    console.log('✅ MongoDB Database connected successfully ~ Elaura');
   } catch (error) {
     console.error('❌ MongoDB Connection Error:', error.message);
   }

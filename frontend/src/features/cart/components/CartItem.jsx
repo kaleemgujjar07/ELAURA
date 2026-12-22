@@ -80,7 +80,7 @@ export const CartItem = ({
             to={`/product-details/${productId}`}
             sx={{
               textDecoration: 'none',
-              color: '#0B3B24',
+              color: '#4A192C',
               fontWeight: 600,
               fontSize: '0.88rem',
               display: '-webkit-box',
@@ -93,7 +93,7 @@ export const CartItem = ({
             {title}
           </Typography>
           <Typography variant="caption" color="text.secondary" display="block" noWrap>
-            {brand || 'AL-MURŪJ'}
+            {brand || 'ELAURA'}
           </Typography>
 
           <Stack direction={'row'} alignItems={'center'} mt={0.8} spacing={1}>
@@ -116,7 +116,7 @@ export const CartItem = ({
 
       {/* Price & Remove */}
       <Stack alignItems={'flex-end'} spacing={0.5} sx={{ flexShrink: 0, pl: 1 }}>
-        <Typography variant="body2" fontWeight={700} color="#0B3B24" sx={{ whiteSpace: 'nowrap' }}>
+        <Typography variant="body2" fontWeight={700} color="#4A192C" sx={{ whiteSpace: 'nowrap' }}>
           {STORE_CURRENCY} {(price * quantity)?.toLocaleString()}
         </Typography>
         <IconButton size="small" onClick={handleProductRemove} sx={{ color: '#888', p: 0.4 }}>

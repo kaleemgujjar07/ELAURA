@@ -3,8 +3,8 @@ import { Box, Typography, Stack } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 export const BrandLogo = ({ height = 48, light = false }) => {
-  const primaryColor = light ? '#FFFFFF' : '#0B3B24';
-  const goldColor = '#C59A27';
+  const primaryColor = light ? '#FFFFFF' : '#4A192C';
+  const goldColor = '#C89B3C';
 
   return (
     <Box
@@ -14,7 +14,7 @@ export const BrandLogo = ({ height = 48, light = false }) => {
         textDecoration: 'none',
         display: 'inline-flex',
         alignItems: 'center',
-        columnGap: { xs: 1.2, sm: 1.8 },
+        columnGap: { xs: 1.2, sm: 1.6 },
         userSelect: 'none',
         transition: 'transform 0.2s ease',
         '&:hover': {
@@ -22,43 +22,56 @@ export const BrandLogo = ({ height = 48, light = false }) => {
         },
       }}
     >
-     
+      {/* Minimalist Luxury Monogram Crest for ELAURA */}
       <Box
-        component="img"
-        src="/logo-emblem.png"
-        alt="AL-MURŪJ Emblem"
         sx={{
+          width: height,
           height: height,
-          width: 'auto',
-          maxHeight: height,
-          objectFit: 'contain',
-          display: 'block',
+          borderRadius: '50%',
+          border: `1.8px solid ${goldColor}`,
+          backgroundColor: light ? 'rgba(255,255,255,0.08)' : '#4A192C',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           flexShrink: 0,
+          boxShadow: '0 2px 8px rgba(74, 25, 44, 0.16)',
         }}
-      />
+      >
+        <Typography
+          sx={{
+            fontFamily: "'Cinzel', 'Playfair Display', serif",
+            fontSize: `${Math.round(height * 0.52)}px`,
+            fontWeight: 700,
+            color: goldColor,
+            lineHeight: 1,
+          }}
+        >
+          E
+        </Typography>
+      </Box>
 
-      {/* Brand Typography: AL-MURŪJ with LIFE-STYLE directly underneath */}
+      {/* Brand Typography: ELAURA with BAGS & PERFUMES directly underneath */}
       <Stack direction="column" sx={{ lineHeight: 1, justifyContent: 'center' }}>
         <Typography
           sx={{
             fontFamily: "'Cinzel', 'Playfair Display', serif",
             fontSize: { xs: '1.45rem', sm: '1.8rem', md: '2.05rem' },
             fontWeight: 800,
-            letterSpacing: '0.12rem',
+            letterSpacing: '0.16rem',
             color: primaryColor,
             lineHeight: 1,
             whiteSpace: 'nowrap',
           }}
         >
-          AL-MURŪJ
+          ELAURA
         </Typography>
 
         <Typography
           sx={{
             fontFamily: "'Poppins', sans-serif",
-            fontSize: { xs: '0.52rem', sm: '0.62rem', md: '0.68rem' },
+            fontSize: { xs: '0.5rem', sm: '0.58rem', md: '0.64rem' },
             fontWeight: 600,
-            letterSpacing: { xs: '0.28rem', sm: '0.38rem' },
+            letterSpacing: { xs: '0.2rem', sm: '0.28rem' },
             color: goldColor,
             mt: 0.4,
             textTransform: 'uppercase',
@@ -66,7 +79,7 @@ export const BrandLogo = ({ height = 48, light = false }) => {
             whiteSpace: 'nowrap',
           }}
         >
-          LIFE - STYLE
+          BAGS &amp; PERFUMES
         </Typography>
       </Stack>
     </Box>

@@ -31,7 +31,7 @@ export const OrderSuccessPage = () => {
       minHeight={'100vh'}
       justifyContent={'center'}
       alignItems={'center'}
-      sx={{ backgroundColor: '#FAF9F6', p: 2 }}
+      sx={{ backgroundColor: '#FAF7F4', p: 2 }}
     >
       <Paper
         elevation={0}
@@ -49,7 +49,7 @@ export const OrderSuccessPage = () => {
           <Lottie animationData={orderSuccessAnimation} loop={false} />
         </Box>
 
-        <Typography variant="h5" fontWeight={700} color="#0B3B24" gutterBottom>
+        <Typography variant="h5" fontWeight={700} color="#4A192C" gutterBottom>
           Order Confirmed!
         </Typography>
 
@@ -58,7 +58,7 @@ export const OrderSuccessPage = () => {
         </Typography>
 
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6 }}>
-          Your Cash on Delivery order <strong>#{currentOrder?._id || id}</strong> has been received.
+          Your ELAURA order <strong>#{currentOrder?._id || id}</strong> has been received.
           Our team will verify your order and dispatch via courier within 24 hours.
         </Typography>
 
@@ -69,10 +69,10 @@ export const OrderSuccessPage = () => {
             onClick={() => dispatch(resetCurrentOrder())}
             variant="contained"
             sx={{
-              backgroundColor: '#0B3B24',
+              backgroundColor: '#4A192C',
               py: 1.2,
               fontWeight: 600,
-              '&:hover': { backgroundColor: '#062315' },
+              '&:hover': { backgroundColor: '#320F1D' },
             }}
           >
             Track Order Status
@@ -82,7 +82,7 @@ export const OrderSuccessPage = () => {
             component={Link}
             to={'/'}
             onClick={() => dispatch(resetCurrentOrder())}
-            sx={{ color: '#0B3B24', textTransform: 'none', fontWeight: 600 }}
+            sx={{ color: '#4A192C', textTransform: 'none', fontWeight: 600 }}
           >
             ← Continue Shopping
           </Button>

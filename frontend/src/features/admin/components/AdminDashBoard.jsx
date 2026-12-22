@@ -124,7 +124,7 @@ export const AdminDashBoard = () => {
       >
         <Stack mb={'5rem'}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-            <Typography variant="h5" fontWeight={700} color="#0B3B24">
+            <Typography variant="h5" fontWeight={700} color="#4A192C">
               Admin Filters
             </Typography>
             <IconButton onClick={handleFilterClose}>
@@ -135,7 +135,7 @@ export const AdminDashBoard = () => {
           {/* Category filters */}
           <Accordion defaultExpanded elevation={0} sx={{ borderBottom: '1px solid #eee' }}>
             <AccordionSummary expandIcon={<AddIcon />}>
-              <Typography fontWeight={600} color="#0B3B24">
+              <Typography fontWeight={600} color="#4A192C">
                 Categories
               </Typography>
             </AccordionSummary>
@@ -158,8 +158,8 @@ export const AdminDashBoard = () => {
           {brands.length > 0 && (
             <Accordion elevation={0} sx={{ borderBottom: '1px solid #eee' }}>
               <AccordionSummary expandIcon={<AddIcon />}>
-                <Typography fontWeight={600} color="#0B3B24">
-                  Brands / Labels
+                <Typography fontWeight={600} color="#4A192C">
+                  Collections / Labels
                 </Typography>
               </AccordionSummary>
               <AccordionDetails sx={{ p: 0 }}>
@@ -189,11 +189,11 @@ export const AdminDashBoard = () => {
           spacing={2}
         >
           <Box>
-            <Typography variant="h4" fontWeight={700} color="#0B3B24">
-              Catalog & Inventory Management
+            <Typography variant="h4" fontWeight={700} color="#4A192C">
+              ELAURA Catalog &amp; Inventory Management
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Add new suit designs, unstitched fabrics, and perfumes, or manage existing inventory
+              Add new women&apos;s bags and signature perfumes, or manage existing inventory
             </Typography>
           </Box>
 
@@ -204,9 +204,9 @@ export const AdminDashBoard = () => {
               variant="contained"
               startIcon={<AddCircleOutlineIcon />}
               sx={{
-                backgroundColor: '#0B3B24',
+                backgroundColor: '#4A192C',
                 fontWeight: 600,
-                '&:hover': { backgroundColor: '#062315' },
+                '&:hover': { backgroundColor: '#320F1D' },
               }}
             >
               Add New Product
@@ -246,7 +246,7 @@ export const AdminDashBoard = () => {
                   id={product._id}
                   title={product.title}
                   thumbnail={product.thumbnail}
-                  brand={product.brand?.name || 'AL-MURŪJ'}
+                  brand={product.brand?.name || 'ELAURA'}
                   price={product.price}
                   stockQuantity={product.stockQuantity}
                   isAdminCard={true}
@@ -262,7 +262,7 @@ export const AdminDashBoard = () => {
                     component={Link}
                     to={`/admin/product-update/${product._id}`}
                     variant="contained"
-                    sx={{ backgroundColor: '#0B3B24', fontSize: '0.75rem' }}
+                    sx={{ backgroundColor: '#4A192C', fontSize: '0.75rem' }}
                   >
                     Edit
                   </Button>
@@ -304,8 +304,8 @@ export const AdminDashBoard = () => {
               shape="rounded"
               sx={{
                 '& .Mui-selected': {
-                  backgroundColor: '#0B3B24 !important',
-                  color: '#FAF9F6',
+                  backgroundColor: '#4A192C !important',
+                  color: '#FAF7F4',
                 },
               }}
             />

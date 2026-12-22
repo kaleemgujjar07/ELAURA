@@ -92,10 +92,10 @@ export const Cart = ({ checkout }) => {
             <Box sx={{ borderTop: '1px solid #EAE6DF', my: 0.5 }} />
 
             <Stack direction="row" justifyContent={'space-between'}>
-              <Typography variant="h6" fontWeight={700} color="#0B3B24">
+              <Typography variant="h6" fontWeight={700} color="#4A192C">
                 Total Payable (COD)
               </Typography>
-              <Typography variant="h6" fontWeight={700} color="#0B3B24">
+              <Typography variant="h6" fontWeight={700} color="#4A192C">
                 {STORE_CURRENCY} {(subtotal + actualShipping)?.toLocaleString()}
               </Typography>
             </Stack>
@@ -115,7 +115,7 @@ export const Cart = ({ checkout }) => {
         rowGap={3}
       >
         <Box sx={{ borderBottom: '1px solid #EAE6DF', pb: 2 }}>
-          <Typography variant="h4" fontWeight={700} color="#0B3B24">
+          <Typography variant="h4" fontWeight={700} color="#4A192C">
             Your Shopping Bag
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -123,18 +123,18 @@ export const Cart = ({ checkout }) => {
           </Typography>
         </Box>
 
-        {/* Free Shipping Progress in Pakistan */}
+        {/* Free Shipping Progress */}
         <Box
           sx={{
-            backgroundColor: subtotal >= FREE_SHIPPING_THRESHOLD ? '#EAF5EC' : '#FBF7ED',
+            backgroundColor: subtotal >= FREE_SHIPPING_THRESHOLD ? '#FDF6F8' : '#FBF7ED',
             p: 1.5,
             borderRadius: '8px',
             border: '1px solid #EAE6DF',
           }}
         >
-          <Typography variant="body2" fontWeight={600} color="#0B3B24">
+          <Typography variant="body2" fontWeight={600} color="#4A192C">
             {subtotal >= FREE_SHIPPING_THRESHOLD
-              ? '🎉 Congratulations! You have unlocked FREE Delivery in Punjab!'
+              ? '🎉 Congratulations! You have unlocked FREE Delivery!'
               : `Add Rs. ${(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString()} more to get FREE Delivery!`}
           </Typography>
         </Box>
@@ -162,7 +162,7 @@ export const Cart = ({ checkout }) => {
         <Stack sx={{ backgroundColor: '#FFFFFF', p: 3, borderRadius: '8px', border: '1px solid #EAE6DF' }}>
           <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent={'space-between'} alignItems={{ xs: 'flex-start', sm: 'center' }} spacing={2}>
             <Box>
-              <Typography variant="h6" fontWeight={700} color="#0B3B24">
+              <Typography variant="h6" fontWeight={700} color="#4A192C">
                 Subtotal: {STORE_CURRENCY} {subtotal?.toLocaleString()}
               </Typography>
               <Typography variant="caption" color="text.secondary">
@@ -175,13 +175,13 @@ export const Cart = ({ checkout }) => {
               component={Link}
               to="/checkout"
               sx={{
-                backgroundColor: '#0B3B24',
-                color: '#FAF9F6',
+                backgroundColor: '#4A192C',
+                color: '#FAF7F4',
                 fontWeight: 700,
                 px: 4,
                 py: 1.2,
                 fontSize: '0.95rem',
-                '&:hover': { backgroundColor: '#062315' },
+                '&:hover': { backgroundColor: '#320F1D' },
               }}
             >
               Proceed to Checkout
@@ -194,7 +194,7 @@ export const Cart = ({ checkout }) => {
           <Button
             component={Link}
             to={'/'}
-            sx={{ color: '#0B3B24', fontWeight: 600, textTransform: 'none' }}
+            sx={{ color: '#4A192C', fontWeight: 600, textTransform: 'none' }}
           >
             ← Continue Shopping
           </Button>

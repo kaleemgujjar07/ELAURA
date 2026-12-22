@@ -60,8 +60,9 @@ import MobileStepper from '@mui/material/MobileStepper';
 import Lottie from 'lottie-react';
 import { loadingAnimation } from '../../../assets';
 
-const SIZES = ['Unstitched Suit (4 Metres)'];
-const COLORS = ['#0B3B24', '#1A2520', '#C5A059', '#3D2314', '#2C3E50'];
+const BAG_SIZES = ['Standard Boutique Size'];
+const PERFUME_SIZES = ['50ml Eau de Parfum', '100ml Eau de Parfum'];
+const COLORS = ['#4A192C', '#23141B', '#C89B3C', '#E6B8B8', '#3B2F2F'];
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
 export const ProductDetails = () => {
@@ -72,7 +73,13 @@ export const ProductDetails = () => {
   const cartItems = useSelector(selectCartItems) || [];
   const cartItemAddStatus = useSelector(selectCartItemAddStatus);
   const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState('Unstitched Suit (4 Metres)');
+  const isPerfume =
+    product?.category?.name?.toLowerCase().includes('parfum') ||
+    product?.category?.name?.toLowerCase().includes('perfume') ||
+    product?.title?.toLowerCase().includes('parfum') ||
+    product?.title?.toLowerCase().includes('perfume');
+  const sizeOptions = isPerfume ? PERFUME_SIZES : BAG_SIZES;
+  const [selectedSize, setSelectedSize] = useState('Standard Boutique Size');
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const reviews = useSelector(selectReviews) || [];
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -114,9 +121,10 @@ export const ProductDetails = () => {
 
   useEffect(() => {
     if (product?.title) {
-      document.title = `${product.title} | AL-MURŪJ`;
+      document.title = `${product.title} | ELAURA`;
+      setSelectedSize(isPerfume ? '100ml Eau de Parfum' : 'Standard Boutique Size');
     }
-  }, [product]);
+  }, [product, isPerfume]);
 
   useEffect(() => {
     if (cartItemAddStatus === 'fulfilled') {
@@ -163,9 +171,9 @@ export const ProductDetails = () => {
   };
 
   const handleWhatsAppOrder = () => {
-    const message = `Assalam-o-Alaikum AL-MURŪJ! I want to order:\n\n*Product:* ${
+    const message = `Assalam-o-Alaikum ELAURA! I want to order:\n\n*Product:* ${
       product?.title
-    }\n*Price:* Rs. ${product?.price?.toLocaleString()}\n*Size/Fabric:* ${selectedSize}\n*Link:* ${
+    }\n*Price:* Rs. ${product?.price?.toLocaleString()}\n*Option:* ${selectedSize}\n*Link:* ${
       window.location.href
     }`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
@@ -253,7 +261,7 @@ export const ProductDetails = () => {
                             borderRadius: '6px',
                             border:
                               selectedImageIndex === index
-                                ? '2px solid #0B3B24'
+                                ? '2px solid #4A192C'
                                 : '1px solid #EAE6DF',
                             overflow: 'hidden',
                             cursor: 'pointer',
@@ -342,18 +350,18 @@ export const ProductDetails = () => {
                     <Typography
                       variant="caption"
                       sx={{
-                        color: '#D4AF37',
+                        color: '#C89B3C',
                         fontWeight: 700,
                         letterSpacing: '0.15rem',
                         textTransform: 'uppercase',
                       }}
                     >
-                      MEN'S UNSTITCHED FABRIC
+                      {product?.category?.name || (isPerfume ? 'SIGNATURE FRAGRANCE' : "WOMEN'S LUXURY BAG")}
                     </Typography>
                     <Typography
                       variant="h4"
                       fontWeight={700}
-                      color="#1A2520"
+                      color="#23141B"
                       sx={{ fontSize: { xs: '1.5rem', sm: '1.9rem' }, mt: 0.5 }}
                     >
                       {product?.title}
@@ -373,7 +381,7 @@ export const ProductDetails = () => {
                       <Typography
                         variant="caption"
                         sx={{
-                          color: '#C59A27',
+                          color: '#C89B3C',
                           fontWeight: 700,
                           letterSpacing: '0.04rem',
                           display: 'flex',
@@ -381,7 +389,7 @@ export const ProductDetails = () => {
                           gap: 0.5,
                         }}
                       >
-                        ★ 100% Guaranteed Fabric Fall
+                        ★ Authentic ELAURA Signature Collection
                       </Typography>
                     )}
                     <Typography
@@ -389,9 +397,9 @@ export const ProductDetails = () => {
                       sx={{
                         backgroundColor:
                           product?.stockQuantity > 0
-                            ? 'rgba(11, 59, 36, 0.1)'
+                            ? 'rgba(74, 25, 44, 0.1)'
                             : 'rgba(219, 68, 68, 0.1)',
-                        color: product?.stockQuantity > 0 ? '#0B3B24' : '#DB4444',
+                        color: product?.stockQuantity > 0 ? '#4A192C' : '#DB4444',
                         px: 1.2,
                         py: 0.4,
                         borderRadius: '4px',
@@ -407,7 +415,7 @@ export const ProductDetails = () => {
                     <Typography
                       variant="h4"
                       fontWeight={700}
-                      color="#0B3B24"
+                      color="#4A192C"
                       sx={{ fontSize: { xs: '1.7rem', sm: '2.1rem' } }}
                     >
                       Rs. {product?.price?.toLocaleString()}
@@ -422,13 +430,13 @@ export const ProductDetails = () => {
                     {product?.description}
                   </Typography>
 
-                  {/* Size / Cutting Options */}
+                  {/* Edition / Size Options */}
                   <Box>
                     <Typography variant="body2" fontWeight={600} mb={1}>
-                      Size / Cut:
+                      {isPerfume ? 'Bottle Volume:' : 'Edition / Size:'}
                     </Typography>
                     <Stack direction="row" spacing={1} flexWrap="wrap">
-                      {SIZES.map((size) => (
+                      {sizeOptions.map((size) => (
                         <Box
                           key={size}
                           onClick={() => handleSizeSelect(size)}
@@ -436,9 +444,9 @@ export const ProductDetails = () => {
                             px: 1.8,
                             py: 0.8,
                             borderRadius: '6px',
-                            border: selectedSize === size ? '2px solid #0B3B24' : '1px solid #CCC',
-                            backgroundColor: selectedSize === size ? '#0B3B24' : '#FAF9F6',
-                            color: selectedSize === size ? '#FAF9F6' : '#1A2520',
+                            border: selectedSize === size ? '2px solid #4A192C' : '1px solid #CCC',
+                            backgroundColor: selectedSize === size ? '#4A192C' : '#FAF7F4',
+                            color: selectedSize === size ? '#FAF7F4' : '#23141B',
                             fontSize: '0.85rem',
                             fontWeight: 600,
                             cursor: 'pointer',
@@ -459,21 +467,21 @@ export const ProductDetails = () => {
                           direction="row"
                           alignItems="center"
                           sx={{
-                            border: '1px solid #0B3B24',
+                            border: '1px solid #4A192C',
                             borderRadius: '6px',
                             overflow: 'hidden',
                           }}
                         >
                           <Button
                             onClick={handleDecreaseQty}
-                            sx={{ minWidth: 36, px: 1.5, color: '#0B3B24', fontWeight: 700 }}
+                            sx={{ minWidth: 36, px: 1.5, color: '#4A192C', fontWeight: 700 }}
                           >
                             -
                           </Button>
                           <Typography sx={{ px: 2, fontWeight: 600 }}>{quantity}</Typography>
                           <Button
                             onClick={handleIncreaseQty}
-                            sx={{ minWidth: 36, px: 1.5, color: '#0B3B24', fontWeight: 700 }}
+                            sx={{ minWidth: 36, px: 1.5, color: '#4A192C', fontWeight: 700 }}
                           >
                             +
                           </Button>
@@ -486,11 +494,11 @@ export const ProductDetails = () => {
                           onClick={isProductAlreadyInCart ? () => navigate('/cart') : handleAddToCart}
                           sx={{
                             height: '46px',
-                            backgroundColor: '#0B3B24',
-                            color: '#FAF9F6',
+                            backgroundColor: '#4A192C',
+                            color: '#FAF7F4',
                             fontWeight: 700,
                             fontSize: '0.95rem',
-                            '&:hover': { backgroundColor: '#062315' },
+                            '&:hover': { backgroundColor: '#320F1D' },
                           }}
                         >
                           {isProductAlreadyInCart ? '✓ View in Bag' : 'Add to Shopping Bag'}
@@ -508,13 +516,13 @@ export const ProductDetails = () => {
                           <Checkbox
                             checked={isProductAlreadyinWishlist}
                             onChange={handleAddRemoveFromWishlist}
-                            icon={<FavoriteBorder sx={{ color: '#0B3B24' }} />}
-                            checkedIcon={<Favorite sx={{ color: '#D4AF37' }} />}
+                            icon={<FavoriteBorder sx={{ color: '#4A192C' }} />}
+                            checkedIcon={<Favorite sx={{ color: '#C89B3C' }} />}
                           />
                         </Box>
                       </Stack>
 
-                      {/* Instant WhatsApp Order Button (Essential in Pakistan) */}
+                      {/* Instant WhatsApp Order Button */}
                       <Button
                         fullWidth
                         variant="outlined"
@@ -523,7 +531,7 @@ export const ProductDetails = () => {
                         sx={{
                           height: '44px',
                           borderColor: '#25D366',
-                          color: '#0B3B24',
+                          color: '#4A192C',
                           fontWeight: 600,
                           fontSize: '0.9rem',
                           backgroundColor: 'rgba(37, 211, 102, 0.05)',
@@ -541,7 +549,7 @@ export const ProductDetails = () => {
                   {/* Trust Highlights */}
                   <Stack
                     sx={{
-                      backgroundColor: '#F7F6F2',
+                      backgroundColor: '#FAF7F4',
                       borderRadius: '8px',
                       p: 2,
                       spacing: 1.5,
@@ -549,15 +557,15 @@ export const ProductDetails = () => {
                     }}
                   >
                     <Stack direction="row" spacing={1.5} alignItems="center">
-                      <LocalShippingOutlinedIcon sx={{ color: '#0B3B24', fontSize: 22 }} />
-                      <Typography variant="caption" color="#1A2520">
-                        <strong>Free Delivery:</strong> Cash on Delivery (COD) available at your doorstep
+                      <LocalShippingOutlinedIcon sx={{ color: '#4A192C', fontSize: 22 }} />
+                      <Typography variant="caption" color="#23141B">
+                        <strong>Free Delivery:</strong> Above Rs. 3,500 • Cash on Delivery (COD) nationwide
                       </Typography>
                     </Stack>
                     <Stack direction="row" spacing={1.5} alignItems="center" mt={1}>
-                      <CachedOutlinedIcon sx={{ color: '#0B3B24', fontSize: 22 }} />
-                      <Typography variant="caption" color="#1A2520">
-                        <strong>Quality Guaranteed:</strong> 100% genuine premium fabric fall • 7-day exchange
+                      <CachedOutlinedIcon sx={{ color: '#4A192C', fontSize: 22 }} />
+                      <Typography variant="caption" color="#23141B">
+                        <strong>Quality Guaranteed:</strong> Authentic luxury craftsmanship &amp; scents • 7-day exchange
                       </Typography>
                     </Stack>
                   </Stack>

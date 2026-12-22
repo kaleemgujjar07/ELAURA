@@ -64,7 +64,7 @@ export const AddProduct = () => {
   useEffect(() => {
     if (productAddStatus === 'fullfilled') {
       reset();
-      toast.success("New Men's Suit product added successfully!");
+      toast.success('New product added to ELAURA catalog!');
       navigate('/admin/dashboard');
     } else if (productAddStatus === 'rejected') {
       toast.error('Error adding product, please try again later');
@@ -139,12 +139,12 @@ export const AddProduct = () => {
         noValidate
         onSubmit={handleSubmit(handleAddProduct)}
       >
-        <Box sx={{ borderBottom: '2px solid #0B3B24', pb: 1.5 }}>
-          <Typography variant="h4" fontWeight={700} color="#0B3B24">
-            Add New Men's Unstitched Suit / Product
+        <Box sx={{ borderBottom: '2px solid #4A192C', pb: 1.5 }}>
+          <Typography variant="h4" fontWeight={700} color="#4A192C">
+            Add New Bag or Perfume Product
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Upload images directly from your PC or phone, set prices in PKR, and manage unstitched suit fabric inventory.
+            Upload images directly from your PC or phone, set prices in PKR, and manage ELAURA inventory.
           </Typography>
         </Box>
 
@@ -155,7 +155,7 @@ export const AddProduct = () => {
               Product Title *
             </Typography>
             <TextField
-              placeholder="e.g. AL-MURŪJ Royal Boski Unstitched Men's Suit - 4.5 Meters"
+              placeholder="e.g. ELAURA Noir Quilted Tote Bag / Rose Oud Eau de Parfum (100ml)"
               {...register('title', { required: 'Title is required' })}
               error={Boolean(errors.title)}
               helperText={errors.title?.message}
@@ -198,12 +198,12 @@ export const AddProduct = () => {
 
           <Stack>
             <Typography variant="subtitle1" fontWeight={600} gutterBottom>
-              Fabric Details & Description *
+              Product Details &amp; Notes *
             </Typography>
             <TextField
               multiline
               rows={4}
-              placeholder="Provide fabric meterage (e.g. 4.5m cutting), weave type (Egyptian Giza / Boski / Wash & Wear / Karandi), collar & cuff details, and packaging info."
+              placeholder="Provide bag dimensions/material/strap details or perfume fragrance notes (top, heart, base), volume (ml), and packaging info."
               {...register('description', { required: 'Description is required' })}
               error={Boolean(errors.description)}
               helperText={errors.description?.message}
@@ -237,7 +237,7 @@ export const AddProduct = () => {
 
             <Stack flex={1}>
               <Typography variant="subtitle1" fontWeight={600} gutterBottom>
-                Stock Quantity (Suits Available) *
+                Stock Quantity (Units Available) *
               </Typography>
               <TextField
                 type="number"
@@ -255,11 +255,11 @@ export const AddProduct = () => {
             sx={{
               p: 3,
               borderRadius: '8px',
-              border: '2px dashed #0B3B24',
-              backgroundColor: '#F7FAF8',
+              border: '2px dashed #4A192C',
+              backgroundColor: '#FDF6F8',
             }}
           >
-            <Typography variant="subtitle1" fontWeight={700} color="#0B3B24" gutterBottom>
+            <Typography variant="subtitle1" fontWeight={700} color="#4A192C" gutterBottom>
               📸 Main Thumbnail Image (Displayed on Store Front) *
             </Typography>
             <Typography variant="body2" color="text.secondary" mb={2}>
@@ -288,11 +288,11 @@ export const AddProduct = () => {
                 }
                 disabled={uploadingField === 'thumbnail'}
                 sx={{
-                  backgroundColor: '#0B3B24',
+                  backgroundColor: '#4A192C',
                   whiteSpace: 'nowrap',
                   px: 3,
                   py: 1,
-                  '&:hover': { backgroundColor: '#062315' },
+                  '&:hover': { backgroundColor: '#320F1D' },
                 }}
               >
                 {uploadingField === 'thumbnail' ? 'Uploading...' : 'Upload from Device'}
@@ -333,7 +333,7 @@ export const AddProduct = () => {
             )}
           </Paper>
 
-          {/* Detailed Suit Photos (Gallery) */}
+          {/* Detailed Product Photos (Gallery) */}
           <Paper
             elevation={0}
             sx={{
@@ -343,11 +343,11 @@ export const AddProduct = () => {
               backgroundColor: '#FFFFFF',
             }}
           >
-            <Typography variant="subtitle1" fontWeight={700} color="#0B3B24" gutterBottom>
-              🧵 Detailed Suit Fabric Photos (Close-ups, Weave, Buttons)
+            <Typography variant="subtitle1" fontWeight={700} color="#4A192C" gutterBottom>
+              ✨ Detailed Product Photos (Angles, Hardware, Packaging)
             </Typography>
             <Typography variant="body2" color="text.secondary" mb={2}>
-              Add extra photos so customers can inspect the unstitched fabric quality and texture.
+              Add extra photos so customers can inspect the bag craftsmanship or perfume bottle details.
             </Typography>
 
             <Stack spacing={2.5}>
@@ -365,7 +365,7 @@ export const AddProduct = () => {
                 return (
                   <Box key={fieldName}>
                     <Typography variant="body2" fontWeight={600} mb={0.5}>
-                      Fabric Photo #{index + 1} {index === 0 ? '(Primary Gallery Photo)' : '(Optional)'}
+                      Product Photo #{index + 1} {index === 0 ? '(Primary Gallery Photo)' : '(Optional)'}
                     </Typography>
 
                     <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems="center">
@@ -388,13 +388,13 @@ export const AddProduct = () => {
                         }
                         disabled={uploadingField === fieldName}
                         sx={{
-                          borderColor: '#0B3B24',
-                          color: '#0B3B24',
+                          borderColor: '#4A192C',
+                          color: '#4A192C',
                           whiteSpace: 'nowrap',
                           px: 2.5,
                           '&:hover': {
-                            borderColor: '#062315',
-                            backgroundColor: '#F4F8F5',
+                            borderColor: '#320F1D',
+                            backgroundColor: '#FDF6F8',
                           },
                         }}
                       >
@@ -454,15 +454,15 @@ export const AddProduct = () => {
             variant="contained"
             type="submit"
             sx={{
-              backgroundColor: '#0B3B24',
+              backgroundColor: '#4A192C',
               px: 4,
               py: 1.2,
               fontWeight: 700,
               fontSize: '1rem',
-              '&:hover': { backgroundColor: '#062315' },
+              '&:hover': { backgroundColor: '#320F1D' },
             }}
           >
-            Publish Men's Suit Product
+            Publish Product
           </Button>
         </Stack>
       </Stack>

@@ -68,24 +68,24 @@ export const Login = () => {
       width={'100vw'}
       minHeight={'100vh'}
       flexDirection={'row'}
-      sx={{ backgroundColor: '#FAF9F6' }}
+      sx={{ backgroundColor: '#FAF7F4' }}
     >
       {!is900 && (
         <Stack
-          bgcolor={'#0B3B24'}
+          bgcolor={'#4A192C'}
           flex={1}
           justifyContent={'center'}
           alignItems={'center'}
           p={6}
           sx={{
             backgroundImage:
-              'radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 70%)',
+              'radial-gradient(circle at 20% 30%, rgba(200, 155, 60, 0.18) 0%, transparent 70%)',
           }}
         >
           <Stack spacing={2} alignItems={'center'} textAlign={'center'} maxWidth={'440px'}>
             <BrandLogo height={65} light={true} />
-            <Typography variant="body1" color="#D4AF37" sx={{ opacity: 0.95, mt: 1 }}>
-              Pure Men's Unstitched Fabrics
+            <Typography variant="body1" color="#C89B3C" sx={{ opacity: 0.95, mt: 1 }}>
+              Luxury Women&apos;s Bags &amp; Signature Perfumes
             </Typography>
           </Stack>
         </Stack>
@@ -94,7 +94,7 @@ export const Login = () => {
       <Stack flex={1} justifyContent={'center'} alignItems={'center'} p={3}>
         <Stack alignItems={'center'} mb={3}>
           <BrandLogo height={46} />
-          <Typography variant="h5" fontWeight={600} color="#0B3B24" mt={2}>
+          <Typography variant="h5" fontWeight={600} color="#4A192C" mt={2}>
             Welcome Back
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -143,11 +143,11 @@ export const Login = () => {
               fullWidth
               sx={{
                 height: '2.8rem',
-                backgroundColor: '#0B3B24',
-                color: '#FAF9F6',
+                backgroundColor: '#4A192C',
+                color: '#FAF7F4',
                 fontWeight: 600,
                 fontSize: '0.95rem',
-                '&:hover': { backgroundColor: '#062315' },
+                '&:hover': { backgroundColor: '#320F1D' },
               }}
               loading={status === 'pending'}
               type="submit"
@@ -173,7 +173,7 @@ export const Login = () => {
             </Typography>
 
             <Typography
-              sx={{ textDecoration: 'none', color: '#0B3B24', fontSize: '0.88rem' }}
+              sx={{ textDecoration: 'none', color: '#4A192C', fontSize: '0.88rem' }}
               to={'/signup'}
               component={Link}
             >

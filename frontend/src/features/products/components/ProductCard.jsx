@@ -77,8 +77,8 @@ export const ProductCard = ({
         backgroundColor: '#FFFFFF',
         transition: 'all 0.3s ease',
         '&:hover': {
-          borderColor: '#D4AF37',
-          boxShadow: '0 8px 24px rgba(11,59,36,0.08)',
+          borderColor: '#C89B3C',
+          boxShadow: '0 8px 24px rgba(74, 25, 44, 0.1)',
           transform: 'translateY(-4px)',
         },
       }}
@@ -90,7 +90,7 @@ export const ProductCard = ({
           position: 'relative',
           overflow: 'hidden',
           borderRadius: '6px',
-          backgroundColor: '#F7F6F2',
+          backgroundColor: '#FAF7F4',
         }}
       >
         <img
@@ -98,7 +98,7 @@ export const ProductCard = ({
           style={{ aspectRatio: '1/1', objectFit: 'cover' }}
           height={'100%'}
           src={thumbnail}
-          alt={`${title} - Al-Muruj Lifestyle`}
+          alt={`${title} - ELAURA`}
           loading="lazy"
         />
         {!isAdminCard && (
@@ -113,8 +113,8 @@ export const ProductCard = ({
                 }
                 handleAddRemoveFromWishlist(e, id);
               }}
-              icon={<FavoriteBorder sx={{ color: '#0B3B24' }} />}
-              checkedIcon={<Favorite sx={{ color: '#D4AF37' }} />}
+              icon={<FavoriteBorder sx={{ color: '#4A192C' }} />}
+              checkedIcon={<Favorite sx={{ color: '#C89B3C' }} />}
               sx={{ backgroundColor: 'rgba(255,255,255,0.85)', p: 0.8, borderRadius: '50%' }}
             />
           </Box>
@@ -127,7 +127,7 @@ export const ProductCard = ({
           <Typography
             variant="body1"
             fontWeight={600}
-            color="#1A2520"
+            color="#23141B"
             sx={{
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -139,18 +139,18 @@ export const ProductCard = ({
             {title}
           </Typography>
           <Typography variant="caption" color="text.secondary">
-            {brand || 'AL-MURŪJ'}
+            {brand || 'ELAURA'}
           </Typography>
         </Box>
 
         <Stack direction="row" justifyContent={'space-between'} alignItems={'center'} pt={0.5}>
-          <Typography variant="body1" fontWeight={700} color="#0B3B24">
+          <Typography variant="body1" fontWeight={700} color="#4A192C">
             Rs. {price?.toLocaleString()}
           </Typography>
 
           {!isWishlistCard ? (
             isProductAlreadyInCart ? (
-              <Typography variant="caption" fontWeight={600} color="#0B3B24">
+              <Typography variant="caption" fontWeight={600} color="#4A192C">
                 ✓ In Bag
               </Typography>
             ) : (
@@ -165,8 +165,8 @@ export const ProductCard = ({
                     outline: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    backgroundColor: '#0B3B24',
-                    color: '#FAF9F6',
+                    backgroundColor: '#4A192C',
+                    color: '#FAF7F4',
                     fontSize: '0.8rem',
                     fontWeight: 600,
                   }}

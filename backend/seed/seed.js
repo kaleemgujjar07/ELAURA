@@ -1,3 +1,4 @@
+const mongoose = require("mongoose")
 const {seedBrand}=require("./Brand")
 const {seedCategory}=require("./Category")
 const {seedProduct}=require("./Product")
@@ -12,6 +13,10 @@ const {connectToDB}=require("../database/db")
 const seedData=async()=>{
     try {
         await connectToDB()
+        if (mongoose.connection.readyState !== 1) {
+            console.log('Seed aborted: database is not connected.');
+            return;
+        }
         console.log('Seed [started] please wait..');
         await seedBrand()
         await seedCategory()
@@ -26,6 +31,8 @@ const seedData=async()=>{
         console.log('Seed completed..');
     } catch (error) {
         console.log(error);
+    } finally {
+        await mongoose.connection.close();
     }
 }
 

@@ -6,7 +6,7 @@ import { WHATSAPP_NUMBER, STORE_NAME } from '../../constants';
 export const WhatsAppButton = () => {
   const handleWhatsAppClick = () => {
     const message = encodeURIComponent(
-      `Assalam-o-Alaikum ${STORE_NAME}! I want to inquire about Men's Unstitched Suits / place an order.`
+      `Assalam-o-Alaikum ${STORE_NAME}! I want to inquire about Women's Bags & Perfumes / place an order.`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
   };

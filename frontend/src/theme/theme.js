@@ -3,24 +3,24 @@ import { createTheme } from "@mui/material/styles";
 export const theme = createTheme({
   palette: {
     primary: {
-      main: "#0B3B24", // Deep Emerald Forest Green
-      light: "#FAF9F6", // Off-white cream
-      dark: "#062315", // Darker Forest
-      gold: "#D4AF37", // Warm metallic Champagne Gold
-      customBlack: "#121815",
+      main: "#4A192C", // Deep Rose Plum
+      light: "#FAF7F4", // Warm Ivory
+      dark: "#320F1D", // Deeper Plum
+      gold: "#C89B3C", // Champagne Gold
+      customBlack: "#1E1418",
     },
     secondary: {
-      main: "#D4AF37", // Gold
-      light: "#F7E8A4",
-      dark: "#A47E1B",
+      main: "#C89B3C", // Champagne Gold
+      light: "#F5E7C4",
+      dark: "#9C7521",
     },
     background: {
-      default: "#FAF9F6",
+      default: "#FAF7F4",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#1A2520",
-      secondary: "#5C6F66",
+      primary: "#23141B",
+      secondary: "#6E5A63",
     },
   },
 
@@ -101,10 +101,10 @@ export const theme = createTheme({
           fontWeight: 500,
         },
         containedPrimary: {
-          backgroundColor: "#0B3B24",
-          color: "#FAF9F6",
+          backgroundColor: "#4A192C",
+          color: "#FAF7F4",
           "&:hover": {
-            backgroundColor: "#062315",
+            backgroundColor: "#320F1D",
           },
         },
       },

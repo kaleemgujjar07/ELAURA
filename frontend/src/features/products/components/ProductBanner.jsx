@@ -5,35 +5,35 @@ import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { WHATSAPP_NUMBER } from '../../../constants';
 
-// Visual-first slides featuring real AL-MURŪJ unstitched fabric collection
+// Visual-first slides featuring ELAURA luxury women's bags & signature perfumes
 const SLIDES = [
   {
-    title: "AL-MURŪJ FABRICS",
-    subtitle: "Premium Fabric. Honest Price. — Next-Level Quality",
-    badge: "واش اینڈ ویئر",
+    title: "ELAURA SIGNATURE",
+    subtitle: "Luxury Women's Handbags & Long-Lasting Eau de Parfum",
+    badge: "NEW COLLECTION",
     buttonText: "Shop Collection",
-    image: "/images/products/almuruj-black-wash-wear.jpg",
+    image: "/images/products/elaura-tote-noir.jpg",
   },
   {
-    title: "NAVY BLUE & PASTEL ZINK",
-    subtitle: "Choose Your Favourite Colour • Free Delivery",
-    badge: "نیو کلیکشن",
-    buttonText: "Explore Colours",
-    image: "/images/products/almuruj-navy-blue-wash-wear.jpg",
+    title: "BLUSH & CHAMPAGNE BAGS",
+    subtitle: "Structured Totes, Crossbody Bags & Evening Clutches",
+    badge: "WOMEN'S HANDBAGS",
+    buttonText: "Explore Bags",
+    image: "/images/products/elaura-crossbody-blush.jpg",
   },
   {
-    title: "RAW GOLD & SPECIAL SHADES",
-    subtitle: "Advance Booking Available • Premium Quality Fabric",
-    badge: "پریمیم فیبرک",
-    buttonText: "Order Now",
-    image: "/images/products/almuruj-raw-gold-wash-wear.jpg",
+    title: "ROSE OUD & VELVET JASMINE",
+    subtitle: "Crafted for Lasting Elegance • 100ml Eau de Parfum",
+    badge: "SIGNATURE SCENTS",
+    buttonText: "Shop Perfumes",
+    image: "/images/products/elaura-perfume-rose-oud.jpg",
   },
   {
-    title: "PASTEL ZINK WASH & WEAR",
-    subtitle: "Soft Feel • Breathable • Long Lasting Style",
-    badge: "پاسٹل زِنک",
-    buttonText: "View Fabric",
-    image: "/images/products/almuruj-pastel-zink-wash-wear.jpg",
+    title: "AMBER NOIR & EVENING EDIT",
+    subtitle: "Free Delivery on Orders Above Rs. 3,500 • Cash on Delivery",
+    badge: "LUXURY BOUTIQUE",
+    buttonText: "View Collection",
+    image: "/images/products/elaura-perfume-amber-noir.jpg",
   },
 ];
 
@@ -53,7 +53,7 @@ export const ProductBanner = () => {
 
   const handleWhatsAppClick = () => {
     const text = encodeURIComponent(
-      `Assalam-o-Alaikum AL-MURŪJ! I want to order Men's Unstitched Suits via Cash on Delivery.`
+      `Assalam-o-Alaikum ELAURA! I want to order Women's Bags & Perfumes via Cash on Delivery.`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
   };
@@ -123,19 +123,20 @@ export const ProductBanner = () => {
         }}
         spacing={1.5}
       >
-        {/* Simple Urdu Badge */}
+        {/* Category Badge */}
         <Box
           sx={{
             display: 'inline-block',
-            backgroundColor: '#D4AF37',
-            color: '#111827',
+            backgroundColor: '#C89B3C',
+            color: '#1E1418',
             px: 1.5,
-            py: 0.3,
+            py: 0.4,
             borderRadius: '4px',
-            fontSize: '0.85rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
+            letterSpacing: '0.1rem',
             width: 'fit-content',
-            fontFamily: "'Amiri', 'Noto Naskh Arabic', serif",
+            fontFamily: "'Poppins', sans-serif",
           }}
         >
           {slide.badge}

@@ -12,6 +12,7 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import { BrandLogo } from '../../assets/BrandLogo';
 import {
   WHATSAPP_NUMBER,
+  DISPLAY_PHONE,
   SUPPORT_EMAIL,
   FACEBOOK_URL,
   INSTAGRAM_URL,
@@ -28,14 +29,14 @@ export const Footer = () => {
     cursor: 'pointer',
     transition: 'color 0.2s ease',
     '&:hover': {
-      color: '#0B3B24',
+      color: '#4A192C',
       fontWeight: 600,
     },
   };
 
   return (
     <Box sx={{ backgroundColor: '#F9FAFB', color: '#111827', pt: 6, pb: 4, borderTop: '1px solid #E5E7EB' }}>
-      {/* 3 Trust Badges for Punjab Shoppers */}
+      {/* 3 Trust Badges */}
       <Box
         sx={{
           borderBottom: '1px solid #E5E7EB',
@@ -51,37 +52,37 @@ export const Footer = () => {
           alignItems="center"
         >
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <LocalShippingOutlinedIcon sx={{ color: '#0B3B24', fontSize: 32 }} />
+            <LocalShippingOutlinedIcon sx={{ color: '#4A192C', fontSize: 32 }} />
             <Box>
               <Typography variant="body2" fontWeight={700} color="#111827">
                 Cash on Delivery (COD)
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Free delivery on your doorstep
+                Free delivery above Rs. 3,500
               </Typography>
             </Box>
           </Stack>
 
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <VerifiedUserOutlinedIcon sx={{ color: '#0B3B24', fontSize: 32 }} />
+            <VerifiedUserOutlinedIcon sx={{ color: '#4A192C', fontSize: 32 }} />
             <Box>
               <Typography variant="body2" fontWeight={700} color="#111827">
-                100% Guaranteed Fabric Fall
+                100% Authentic Craft &amp; Scents
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Guaranteed premium fabric fall
+                Curated luxury bags &amp; long-lasting EDP
               </Typography>
             </Box>
           </Stack>
 
           <Stack direction="row" spacing={1.5} alignItems="center">
-            <CachedOutlinedIcon sx={{ color: '#0B3B24', fontSize: 32 }} />
+            <CachedOutlinedIcon sx={{ color: '#4A192C', fontSize: 32 }} />
             <Box>
               <Typography variant="body2" fontWeight={700} color="#111827">
                 Easy 7-Day Exchange
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Hassle-free fabric replacement
+                Hassle-free returns on unused items
               </Typography>
             </Box>
           </Stack>
@@ -98,11 +99,11 @@ export const Footer = () => {
         {/* Brand Column */}
         <Stack spacing={2} maxWidth={{ xs: '100%', md: '340px' }}>
           <BrandLogo height={48} light={false} />
-          <Typography variant="body2" sx={{ fontWeight: 600, color: '#C59A27', letterSpacing: '0.05rem' }}>
+          <Typography variant="body2" sx={{ fontWeight: 600, color: '#C89B3C', letterSpacing: '0.05rem' }}>
             {TAGLINE}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-            Premium men's unstitched suits and gents fabrics. High-quality wear for every occasion with honest pricing and guaranteed fabric fall.
+            Curated women&apos;s luxury handbags, evening clutches, and signature Eau de Parfum fragrances designed for timeless elegance.
           </Typography>
 
           {/* Social Links */}
@@ -116,7 +117,7 @@ export const Footer = () => {
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
-                backgroundColor: '#0B3B24',
+                backgroundColor: '#4A192C',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
@@ -124,7 +125,7 @@ export const Footer = () => {
                 transition: 'transform 0.2s, background-color 0.2s',
                 '&:hover': { backgroundColor: '#1877F2', transform: 'scale(1.1)' },
               }}
-              title="AL-MURŪJ Facebook"
+              title="ELAURA Facebook"
             >
               <FacebookIcon sx={{ fontSize: 20 }} />
             </Box>
@@ -138,7 +139,7 @@ export const Footer = () => {
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
-                backgroundColor: '#0B3B24',
+                backgroundColor: '#4A192C',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
@@ -146,7 +147,7 @@ export const Footer = () => {
                 transition: 'transform 0.2s, background-color 0.2s',
                 '&:hover': { backgroundColor: '#E4405F', transform: 'scale(1.1)' },
               }}
-              title="AL-MURŪJ Instagram"
+              title="ELAURA Instagram"
             >
               <InstagramIcon sx={{ fontSize: 20 }} />
             </Box>
@@ -160,7 +161,7 @@ export const Footer = () => {
                 width: 36,
                 height: 36,
                 borderRadius: '50%',
-                backgroundColor: '#0B3B24',
+                backgroundColor: '#4A192C',
                 color: '#FFFFFF',
                 display: 'flex',
                 alignItems: 'center',
@@ -171,7 +172,7 @@ export const Footer = () => {
                 transition: 'transform 0.2s, background-color 0.2s',
                 '&:hover': { backgroundColor: '#000000', transform: 'scale(1.1)' },
               }}
-              title="AL-MURŪJ TikTok"
+              title="ELAURA TikTok"
             >
               TT
             </Box>
@@ -200,32 +201,32 @@ export const Footer = () => {
           </Stack>
         </Stack>
 
-        {/* Men's Unstitched Collections Only */}
+        {/* Collections */}
         <Stack spacing={1.2}>
-          <Typography variant="subtitle2" fontWeight={700} color="#0B3B24" textTransform="uppercase">
-            Men's Unstitched Suits
+          <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
+            Collections
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Wash & Wear (واش اینڈ ویئر)
+            Handbags &amp; Totes
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Royal Boski (بوسکی)
+            Crossbody &amp; Shoulder Bags
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Egyptian Giza Cotton (مصری کاٹن)
+            Clutches &amp; Evening Bags
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Jet Black & Navy Blue
+            Women&apos;s Eau de Parfum
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Raw Gold & Pastel Zink
+            Floral &amp; Oud Perfumes
           </Typography>
         </Stack>
 
-        {/* Popular Pakistani Local Market Quick Help */}
+        {/* Quick Help */}
         <Stack spacing={1.2}>
-          <Typography variant="subtitle2" fontWeight={700} color="#0B3B24" textTransform="uppercase">
-            Help & Quick Orders
+          <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
+            Help &amp; Quick Orders
           </Typography>
           <Typography
             component="a"
@@ -252,17 +253,17 @@ export const Footer = () => {
 
         {/* Contact & Orders */}
         <Stack spacing={1.5} maxWidth={{ xs: '100%', md: '300px' }}>
-          <Typography variant="subtitle2" fontWeight={700} color="#0B3B24" textTransform="uppercase">
-            Contact & Orders
+          <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
+            Contact &amp; Orders
           </Typography>
           <Stack direction="row" spacing={1.2} alignItems="center">
-            <LocationOnOutlinedIcon sx={{ color: '#0B3B24', fontSize: 20 }} />
+            <LocationOnOutlinedIcon sx={{ color: '#4A192C', fontSize: 20 }} />
             <Typography variant="body2" color="text.secondary">
               {LOCATION}
             </Typography>
           </Stack>
           <Stack direction="row" spacing={1.2} alignItems="center">
-            <EmailOutlinedIcon sx={{ color: '#0B3B24', fontSize: 20 }} />
+            <EmailOutlinedIcon sx={{ color: '#4A192C', fontSize: 20 }} />
             <Typography
               component="a"
               href={`mailto:${SUPPORT_EMAIL}`}
@@ -280,7 +281,7 @@ export const Footer = () => {
               rel="noreferrer"
               sx={{ color: '#25D366', fontWeight: 700, fontSize: '0.92rem', textDecoration: 'none' }}
             >
-              +92 322 1122874
+              {DISPLAY_PHONE}
             </Typography>
           </Stack>
           <Typography variant="caption" color="text.secondary" sx={{ pt: 0.5 }}>
@@ -307,7 +308,7 @@ export const Footer = () => {
           <Typography variant="caption" fontWeight={600} color="text.secondary">
             Payment Options:
           </Typography>
-          <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#0B3B24', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
+          <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#4A192C', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
             Cash on Delivery (COD)
           </Box>
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#ED1C24', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
@@ -337,7 +338,7 @@ export const Footer = () => {
         }}
       >
         <Typography variant="caption" color="text.secondary">
-          &copy; {new Date().getFullYear()} AL-MURŪJ Fabrics. All Rights Reserved. Faisalabad, Pakistan.
+          &copy; {new Date().getFullYear()} ELAURA. All Rights Reserved.
         </Typography>
       </Box>
     </Box>

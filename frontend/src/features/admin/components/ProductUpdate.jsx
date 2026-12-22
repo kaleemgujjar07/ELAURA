@@ -164,9 +164,9 @@ export const ProductUpdate = () => {
           noValidate
           onSubmit={handleSubmit(handleProductUpdate)}
         >
-          <Box sx={{ borderBottom: '2px solid #0B3B24', pb: 1.5 }}>
-            <Typography variant="h4" fontWeight={700} color="#0B3B24">
-              Edit Product / Suit Details
+          <Box sx={{ borderBottom: '2px solid #4A192C', pb: 1.5 }}>
+            <Typography variant="h4" fontWeight={700} color="#4A192C">
+              Edit Product Details
             </Typography>
             <Typography variant="body2" color="text.secondary">
               Update photos, price, stock, and descriptions for {selectedProduct.title}
@@ -221,7 +221,7 @@ export const ProductUpdate = () => {
 
             <Stack>
               <Typography variant="subtitle1" fontWeight={600} gutterBottom>
-                Description & Fabric Specifications *
+                Description &amp; Specifications *
               </Typography>
               <TextField
                 multiline
@@ -269,11 +269,11 @@ export const ProductUpdate = () => {
               sx={{
                 p: 3,
                 borderRadius: '8px',
-                border: '2px dashed #0B3B24',
-                backgroundColor: '#F7FAF8',
+                border: '2px dashed #4A192C',
+                backgroundColor: '#FDF6F8',
               }}
             >
-              <Typography variant="subtitle1" fontWeight={700} color="#0B3B24" gutterBottom>
+              <Typography variant="subtitle1" fontWeight={700} color="#4A192C" gutterBottom>
                 📸 Thumbnail Image (Main Store Card) *
               </Typography>
 
@@ -298,10 +298,10 @@ export const ProductUpdate = () => {
                   }
                   disabled={uploadingField === 'thumbnail'}
                   sx={{
-                    backgroundColor: '#0B3B24',
+                    backgroundColor: '#4A192C',
                     whiteSpace: 'nowrap',
                     px: 3,
-                    '&:hover': { backgroundColor: '#062315' },
+                    '&:hover': { backgroundColor: '#320F1D' },
                   }}
                 >
                   {uploadingField === 'thumbnail' ? 'Uploading...' : 'Upload Image'}
@@ -351,7 +351,7 @@ export const ProductUpdate = () => {
                 backgroundColor: '#FFFFFF',
               }}
             >
-              <Typography variant="subtitle1" fontWeight={700} color="#0B3B24" gutterBottom>
+              <Typography variant="subtitle1" fontWeight={700} color="#4A192C" gutterBottom>
                 Detailed Photos
               </Typography>
 
@@ -388,13 +388,13 @@ export const ProductUpdate = () => {
                           }
                           disabled={uploadingField === fieldName}
                           sx={{
-                            borderColor: '#0B3B24',
-                            color: '#0B3B24',
+                            borderColor: '#4A192C',
+                            color: '#4A192C',
                             whiteSpace: 'nowrap',
                             px: 2.5,
                             '&:hover': {
-                              borderColor: '#062315',
-                              backgroundColor: '#F4F8F5',
+                              borderColor: '#320F1D',
+                              backgroundColor: '#FDF6F8',
                             },
                           }}
                         >
@@ -453,11 +453,11 @@ export const ProductUpdate = () => {
               variant="contained"
               type="submit"
               sx={{
-                backgroundColor: '#0B3B24',
+                backgroundColor: '#4A192C',
                 px: 4,
                 py: 1.2,
                 fontWeight: 700,
-                '&:hover': { backgroundColor: '#062315' },
+                '&:hover': { backgroundColor: '#320F1D' },
               }}
             >
               Update Product
