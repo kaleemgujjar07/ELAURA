@@ -47,11 +47,11 @@ export const ForgotPassword = () => {
     }
 
   return (
-    <Stack width={'100vw'} height={'100vh'} justifyContent={'center'} alignItems={'center'}>
+    <Stack width={'100%'} height={'100vh'} justifyContent={'center'} alignItems={'center'}>
 
         <Stack rowGap={'1rem'}>
             <Stack component={Paper} elevation={2}>
-                <Stack component={'form'} width={is500?"95vw":'30rem'} p={is500?"1rem":'1.5rem'} rowGap={'1rem'} noValidate onSubmit={handleSubmit(handleForgotPassword)}>
+                <Stack component={'form'} width={"100%"} sx={{ maxWidth: "30rem" }} p={is500?"1rem":'1.5rem'} rowGap={'1rem'} noValidate onSubmit={handleSubmit(handleForgotPassword)}>
                         
                         <Stack rowGap={'.4rem'}>
                             <Typography variant='h5' fontWeight={600}>{status==='fullfilled'?"Email has been sent!":"Forgot Your Password?"}</Typography>

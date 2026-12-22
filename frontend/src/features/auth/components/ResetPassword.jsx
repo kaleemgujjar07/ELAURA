@@ -52,12 +52,12 @@ export const ResetPassword = () => {
     }
 
   return (
-    <Stack width={'100vw'} height={'100vh'} justifyContent={'center'} alignItems={'center'}>
+    <Stack width={'100%'} height={'100vh'} justifyContent={'center'} alignItems={'center'}>
 
         <Stack>
 
             <Stack component={Paper} elevation={2}>
-                <Stack component={'form'} width={is500?"95vw":'30rem'} p={'1rem'} rowGap={'1rem'} noValidate onSubmit={handleSubmit(handleResetPassword)}>
+                <Stack component={'form'} width={"100%"} sx={{ maxWidth: "30rem" }} p={'1rem'} rowGap={'1rem'} noValidate onSubmit={handleSubmit(handleResetPassword)}>
 
                         <Stack rowGap={'.3rem'}>
                             <Typography variant='h4' fontWeight={600}>Reset Password</Typography>

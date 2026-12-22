@@ -27,7 +27,7 @@ export const OrderSuccessPage = () => {
 
   return (
     <Stack
-      width={'100vw'}
+      width={'100%'}
       minHeight={'100vh'}
       justifyContent={'center'}
       alignItems={'center'}

@@ -170,7 +170,7 @@ export const ProductBanner = () => {
         </Typography>
 
         {/* Action Buttons */}
-        <Stack direction="row" spacing={1.5} pt={1}>
+        <Stack direction="row" spacing={1.5} pt={1} flexWrap="wrap" useFlexGap>
           <Button
             onClick={scrollToProducts}
             variant="contained"
@@ -224,6 +224,7 @@ export const ProductBanner = () => {
         sx={{
           position: 'absolute',
           left: 12,
+          display: { xs: 'none', sm: 'inline-flex' },
           zIndex: 3,
           backgroundColor: 'rgba(255,255,255,0.25)',
           color: '#FFFFFF',
@@ -239,6 +240,7 @@ export const ProductBanner = () => {
         sx={{
           position: 'absolute',
           right: 12,
+          display: { xs: 'none', sm: 'inline-flex' },
           zIndex: 3,
           backgroundColor: 'rgba(255,255,255,0.25)',
           color: '#FFFFFF',

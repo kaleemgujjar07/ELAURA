@@ -65,7 +65,7 @@ export const Login = () => {
 
   return (
     <Stack
-      width={'100vw'}
+      width={'100%'}
       minHeight={'100vh'}
       flexDirection={'row'}
       sx={{ backgroundColor: '#FAF7F4' }}
@@ -104,7 +104,7 @@ export const Login = () => {
 
         <Stack
           spacing={2}
-          width={is480 ? '95vw' : '26rem'}
+          width={'100%'} sx={{ maxWidth: '26rem' }}
           component={'form'}
           noValidate
           onSubmit={handleSubmit(handleLogin)}

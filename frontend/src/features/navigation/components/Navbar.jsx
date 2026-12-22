@@ -99,10 +99,10 @@ export const Navbar = ({ isProductList = false }) => {
           }}
         >
           {/* Brand Logo */}
-          <BrandLogo height={isMobile ? 44 : 54} />
+          <BrandLogo height={isMobile ? 36 : 54} />
 
           {/* Right Action Icons & Auth Controls */}
-          <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 2 }}>
+          <Stack direction="row" alignItems="center" spacing={{ xs: 0.25, sm: 2 }}>
             {/* Filter Button on Product List Page */}
             {isProductList && (
               <Tooltip title="Filter Products">

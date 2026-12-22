@@ -202,7 +202,9 @@ export const ProductList = () => {
               height: '100vh',
               padding: '1.5rem',
               overflowY: 'scroll',
-              width: is500 ? '100vw' : '26rem',
+              width: is500 ? '100%' : '26rem',
+              maxWidth: '26rem',
+              boxSizing: 'border-box',
               zIndex: 1200,
               boxShadow: '4px 0 20px rgba(0,0,0,0.1)',
             }}
@@ -317,7 +319,7 @@ export const ProductList = () => {
               </Stack>
 
               {/* Product Grid */}
-              <Grid container spacing={3} justifyContent={{ xs: 'center', sm: 'flex-start' }}>
+              <Grid container spacing={3} justifyContent={{ xs: 'center', sm: 'flex-start' }} sx={{ width: '100%', margin: 0, '& > .MuiGrid-item': { paddingLeft: { xs: 0, sm: 3 } } }}>
                 {products.map((product) => (
                   <Grid item key={product._id} xs={12} sm={6} md={4} lg={3}>
                     <ProductCard
