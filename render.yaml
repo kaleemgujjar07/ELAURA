@@ -34,9 +34,13 @@ services:
       # Paste these in Render only, from Atlas / Cloudinary / Gmail.
       - key: MONGO_URI
         sync: false
+      # Sender address for OTP / password-reset mail. Free Render blocks
+      # SMTP ports, so mail uses Brevo's HTTPS API: create a free Brevo
+      # account, verify this sender there, and paste its API key below.
+      # No Gmail App Password is needed on Render.
       - key: EMAIL
-        sync: false
-      - key: PASSWORD
+        value: elaurabyelaf@gmail.com
+      - key: BREVO_API_KEY
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
         sync: false

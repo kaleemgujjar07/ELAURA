@@ -16,13 +16,15 @@ const wishlistRoutes=require("./routes/Wishlist")
 const uploadRoutes = require('./routes/Upload')
 const path = require('path')
 const { connectToDB } = require("./database/db")
+const { seedIfEmpty } = require("./seed/seedIfEmpty")
 
 
 // server init
 const server=express()
 
-// database connection
-connectToDB()
+// database connection, then seed only if the database is completely empty
+// (free Render has no shell to run `npm run seed`; this never wipes data)
+connectToDB().then(() => seedIfEmpty())
 
 
 // middlewares
