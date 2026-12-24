@@ -27,6 +27,13 @@ exports.syncNames = async () => {
       await product.save();
     }
     if (products.length) console.log('Catalogue names synced to Perfume spelling');
+    // Ensure jewellery/watches/men categories + brand exist for new products
+    for (const name of ["Women's Jewellery", "Men's Accessories", 'Watches']) {
+      if (!(await Category.findOne({ name }))) await Category.create({ name });
+    }
+    if (!(await Brand.findOne({ name: 'Elaura Jewellery' }))) {
+      await Brand.create({ name: 'Elaura Jewellery' });
+    }
   } catch (error) {
     console.log('Name sync error:', error.message);
   }
