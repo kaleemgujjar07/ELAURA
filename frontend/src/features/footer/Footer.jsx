@@ -103,7 +103,7 @@ export const Footer = () => {
             {TAGLINE}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-            Curated women&apos;s luxury handbags, evening clutches, and signature Eau de Parfum fragrances designed for timeless elegance.
+            Curated women&apos;s luxury handbags, evening clutches, and signature Eau de Perfume fragrances designed for timeless elegance.
           </Typography>
 
           {/* Social Links */}
@@ -216,7 +216,7 @@ export const Footer = () => {
             Clutches &amp; Evening Bags
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
-            Women&apos;s Eau de Parfum
+            Women&apos;s Eau de Perfume
           </Typography>
           <Typography component={Link} to="/" sx={linkStyles}>
             Floral &amp; Oud Perfumes

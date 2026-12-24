@@ -61,7 +61,7 @@ import Lottie from 'lottie-react';
 import { loadingAnimation } from '../../../assets';
 
 const BAG_SIZES = ['Standard Boutique Size'];
-const PERFUME_SIZES = ['50ml Eau de Parfum', '100ml Eau de Parfum'];
+const PERFUME_SIZES = ['50ml Eau de Perfume', '100ml Eau de Perfume'];
 const COLORS = ['#4A192C', '#23141B', '#C89B3C', '#E6B8B8', '#3B2F2F'];
 const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
 
@@ -74,9 +74,9 @@ export const ProductDetails = () => {
   const cartItemAddStatus = useSelector(selectCartItemAddStatus);
   const [quantity, setQuantity] = useState(1);
   const isPerfume =
-    product?.category?.name?.toLowerCase().includes('parfum') ||
     product?.category?.name?.toLowerCase().includes('perfume') ||
-    product?.title?.toLowerCase().includes('parfum') ||
+    product?.category?.name?.toLowerCase().includes('perfume') ||
+    product?.title?.toLowerCase().includes('perfume') ||
     product?.title?.toLowerCase().includes('perfume');
   const sizeOptions = isPerfume ? PERFUME_SIZES : BAG_SIZES;
   const [selectedSize, setSelectedSize] = useState('Standard Boutique Size');
@@ -122,7 +122,7 @@ export const ProductDetails = () => {
   useEffect(() => {
     if (product?.title) {
       document.title = `${product.title} | ELAURA`;
-      setSelectedSize(isPerfume ? '100ml Eau de Parfum' : 'Standard Boutique Size');
+      setSelectedSize(isPerfume ? '100ml Eau de Perfume' : 'Standard Boutique Size');
     }
   }, [product, isPerfume]);
 

@@ -155,7 +155,7 @@ export const AddProduct = () => {
               Product Title *
             </Typography>
             <TextField
-              placeholder="e.g. ELAURA Noir Quilted Tote Bag / Rose Oud Eau de Parfum (100ml)"
+              placeholder="e.g. ELAURA Noir Quilted Tote Bag / Rose Oud Eau de Perfume (100ml)"
               {...register('title', { required: 'Title is required' })}
               error={Boolean(errors.title)}
               helperText={errors.title?.message}

@@ -294,7 +294,7 @@ export const ProductList = () => {
                     Women&apos;s Bags &amp; Signature Perfumes
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Effortless Elegance. Signature Scent. • Handbags, Clutches &amp; Eau de Parfum • Free Delivery Above Rs. 3,500
+                    Effortless Elegance. Signature Scent. • Handbags, Clutches &amp; Eau de Perfume • Free Delivery Above Rs. 3,500
                   </Typography>
                 </Box>
 

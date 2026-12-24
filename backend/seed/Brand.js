@@ -3,7 +3,7 @@ const Brand = require('../models/Brand');
 const brands = [
   { _id: '65a7e20102e12c44f59943da', name: 'Elaura Signature' },
   { _id: '65a7e20102e12c44f59943db', name: 'Elaura Atelier (Bags)' },
-  { _id: '65a7e20102e12c44f59943dc', name: 'Elaura Parfums' },
+  { _id: '65a7e20102e12c44f59943dc', name: 'Elaura Perfumes' },
 ];
 
 exports.seedBrand = async () => {

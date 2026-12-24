@@ -51,7 +51,7 @@ const products = [
   },
   {
     _id: '65a7e45902e12c44f5994451',
-    title: 'Elaura Rose Oud Eau de Parfum (100ml)',
+    title: 'Elaura Rose Oud Eau de Perfume (100ml)',
     description:
       'Long-lasting signature women’s fragrance blending Damask rose, warm saffron, and silky white oud over creamy vanilla musk. Presented in a luxury crystal bottle.',
     price: 4200,
@@ -67,9 +67,9 @@ const products = [
   },
   {
     _id: '65a7e45902e12c44f5994452',
-    title: 'Elaura Velvet Jasmine Eau de Parfum (100ml)',
+    title: 'Elaura Velvet Jasmine Eau de Perfume (100ml)',
     description:
-      'Radiant floral Eau de Parfum crafted with night-blooming jasmine, crisp bergamot, peony petals, and soft sandalwood for an unforgettable feminine trail.',
+      'Radiant floral Eau de Perfume crafted with night-blooming jasmine, crisp bergamot, peony petals, and soft sandalwood for an unforgettable feminine trail.',
     price: 3800,
     discountPercentage: 5,
     stockQuantity: 45,
@@ -83,7 +83,7 @@ const products = [
   },
   {
     _id: '65a7e45902e12c44f5994453',
-    title: 'Elaura Amber Noir Eau de Parfum (100ml)',
+    title: 'Elaura Amber Noir Eau de Perfume (100ml)',
     description:
       'Sensual evening scent combining roasted vanilla bean, golden amber, dark plum, and velvety cashmere woods. High-concentration EDP with 10+ hours longevity.',
     price: 4500,

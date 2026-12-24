@@ -9,7 +9,7 @@ import { WHATSAPP_NUMBER } from '../../../constants';
 const SLIDES = [
   {
     title: "ELAURA SIGNATURE",
-    subtitle: "Luxury Women's Handbags & Long-Lasting Eau de Parfum",
+    subtitle: "Luxury Women's Handbags & Long-Lasting Eau de Perfume",
     badge: "NEW COLLECTION",
     buttonText: "Shop Collection",
     image: "/images/products/elaura-tote-noir.jpg",
@@ -23,7 +23,7 @@ const SLIDES = [
   },
   {
     title: "ROSE OUD & VELVET JASMINE",
-    subtitle: "Crafted for Lasting Elegance • 100ml Eau de Parfum",
+    subtitle: "Crafted for Lasting Elegance • 100ml Eau de Perfume",
     badge: "SIGNATURE SCENTS",
     buttonText: "Shop Perfumes",
     image: "/images/products/elaura-perfume-rose-oud.jpg",
