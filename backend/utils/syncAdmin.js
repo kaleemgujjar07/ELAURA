@@ -8,7 +8,7 @@ const User = require('../models/User');
 exports.syncAdmin = async () => {
   try {
     const email = (process.env.ADMIN_EMAIL || 'elaurabyelaf@gmail.com').toLowerCase();
-    const password = process.env.ADMIN_PASSWORD;
+    const password = (process.env.ADMIN_PASSWORD || '').trim();
     if (!password || password.length < 10) return;
 
     const admin = await User.findOne({ email });
