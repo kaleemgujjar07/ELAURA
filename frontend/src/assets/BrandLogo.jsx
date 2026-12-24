@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography, Stack } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { ELAURA_LOGO } from './elauraLogo';
 
 export const BrandLogo = ({ height = 48, light = false }) => {
   const primaryColor = light ? '#FFFFFF' : '#4A192C';
@@ -22,35 +23,21 @@ export const BrandLogo = ({ height = 48, light = false }) => {
         },
       }}
     >
-      {/* Minimalist Luxury Monogram Crest for ELAURA */}
+      {/* Official ELAURA BY ELAF circular logo */}
       <Box
+        component="img"
+        src={ELAURA_LOGO}
+        alt="ELAURA BY ELAF — Luxury Accessories"
         sx={{
           width: height,
           height: height,
           borderRadius: '50%',
-          border: `1.8px solid ${goldColor}`,
-          backgroundColor: light ? 'rgba(255,255,255,0.08)' : '#4A192C',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          objectFit: 'cover',
           flexShrink: 0,
           boxShadow: '0 2px 8px rgba(74, 25, 44, 0.16)',
         }}
-      >
-        <Typography
-          sx={{
-            fontFamily: "'Cinzel', 'Playfair Display', serif",
-            fontSize: `${Math.round(height * 0.52)}px`,
-            fontWeight: 700,
-            color: goldColor,
-            lineHeight: 1,
-          }}
-        >
-          E
-        </Typography>
-      </Box>
+      />
 
-      {/* Brand Typography: ELAURA with BAGS & PERFUMES directly underneath */}
       <Stack direction="column" sx={{ lineHeight: 1, justifyContent: 'center' }}>
         <Typography
           sx={{
@@ -79,7 +66,7 @@ export const BrandLogo = ({ height = 48, light = false }) => {
             whiteSpace: 'nowrap',
           }}
         >
-          BAGS &amp; PERFUMES
+          BY ELAF • LUXURY ACCESSORIES
         </Typography>
       </Stack>
     </Box>
