@@ -9,19 +9,18 @@ const router = express.Router();
 // Image storage: Cloudinary in production (permanent URLs, survives
 // redeploys), local disk as a fallback for development when the
 // CLOUDINARY_* env vars are not set.
-const cloudinaryConfigured = Boolean(
-  process.env.CLOUDINARY_CLOUD_NAME &&
-    process.env.CLOUDINARY_API_KEY &&
-    process.env.CLOUDINARY_API_SECRET
-);
+const cloudName = (process.env.CLOUDINARY_CLOUD_NAME || '').trim();
+const cloudKey = (process.env.CLOUDINARY_API_KEY || '').trim();
+const cloudSecret = (process.env.CLOUDINARY_API_SECRET || '').trim();
+const cloudinaryConfigured = Boolean(cloudName && cloudKey && cloudSecret);
 
 let cloudinary = null;
 if (cloudinaryConfigured) {
   cloudinary = require('cloudinary').v2;
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
+    cloud_name: cloudName,
+    api_key: cloudKey,
+    api_secret: cloudSecret,
     secure: true,
   });
 }
@@ -82,6 +81,7 @@ router.post('/single', verifyAdmin, upload.single('image'), async (req, res) => 
     const imageUrl = await storeImage(req, req.file);
     res.status(200).json({ success: true, url: imageUrl });
   } catch (err) {
+    console.log('Image upload error:', err.message);
     res.status(500).json({ message: err.message });
   }
 });

@@ -96,7 +96,7 @@ export const AddProduct = () => {
       }
     } catch (err) {
       console.error(err);
-      toast.error('Failed to upload image. Please check your backend connection.');
+      toast.error(err.response?.data?.message || 'Failed to upload image. Please check your backend connection.');
     } finally {
       setUploadingField(null);
     }
