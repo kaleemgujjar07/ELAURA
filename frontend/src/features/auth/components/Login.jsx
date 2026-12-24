@@ -157,6 +157,14 @@ export const Login = () => {
             {errors.password && <FormHelperText error>{errors.password.message}</FormHelperText>}
           </motion.div>
 
+          {error && (
+            <FormHelperText error sx={{ fontSize: '0.85rem', textAlign: 'center' }}>
+              {error.message === 'Invalid Credentails'
+                ? 'Invalid email or password. Please check and try again.'
+                : error.message}
+            </FormHelperText>
+          )}
+
           <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
             <LoadingButton
               fullWidth
