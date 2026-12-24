@@ -27,6 +27,14 @@ exports.syncNames = async () => {
       await product.save();
     }
     if (products.length) console.log('Catalogue names synced to Perfume spelling');
+    // Remove seeded demo products not supplied by the owner (2026-12-24)
+    const demo = await Product.deleteMany({ title: { $in: [
+      'Elaura Noir Quilted Leather Tote Bag','Elaura Blush Rose Crossbody Bag',
+      'Elaura Champagne Pearl Evening Clutch','Elaura Rose Oud Eau de Perfume (100ml)',
+      'Elaura Velvet Jasmine Eau de Perfume (100ml)','Elaura Amber Noir Eau de Perfume (100ml)',
+      'Elaura Rose Oud Eau de Parfum (100ml)','Elaura Velvet Jasmine Eau de Parfum (100ml)',
+      'Elaura Amber Noir Eau de Parfum (100ml)'] } });
+    if (demo.deletedCount) console.log('Removed demo products:', demo.deletedCount);
     // Ensure jewellery/watches/men categories + brand exist for new products
     for (const name of ["Women's Jewellery", "Men's Accessories", 'Watches']) {
       if (!(await Category.findOne({ name }))) await Category.create({ name });

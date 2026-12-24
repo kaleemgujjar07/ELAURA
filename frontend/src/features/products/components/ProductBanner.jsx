@@ -5,35 +5,28 @@ import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { WHATSAPP_NUMBER } from '../../../constants';
 
-// Visual-first slides featuring ELAURA luxury women's bags & signature perfumes
+// Three animated showcase slides using the owner's real product photos
 const SLIDES = [
   {
-    title: "ELAURA SIGNATURE",
-    subtitle: "Luxury Women's Handbags & Long-Lasting Eau de Perfume",
-    badge: "NEW COLLECTION",
-    buttonText: "Shop Collection",
-    image: "/images/products/elaura-tote-noir.jpg",
+    title: "ELAURA JEWELLERY",
+    subtitle: "Pearl Earrings, Rings & Necklace Sets — From Rs. 350",
+    badge: "NEW JEWELLERY",
+    buttonText: "Shop Jewellery",
+    image: "https://api.elaurabyelaf.pk/upload/image/6b2ccd5ac8367f888e37d4ff",
   },
   {
-    title: "BLUSH & CHAMPAGNE BAGS",
-    subtitle: "Structured Totes, Crossbody Bags & Evening Clutches",
-    badge: "WOMEN'S HANDBAGS",
+    title: "ELAURA BAGS",
+    subtitle: "Elegant Totes & Handbags for Every Day",
+    badge: "WOMEN'S BAGS",
     buttonText: "Explore Bags",
-    image: "/images/products/elaura-crossbody-blush.jpg",
+    image: "https://api.elaurabyelaf.pk/upload/image/6b2cc8972d7418c6a14aa1d6",
   },
   {
-    title: "ROSE OUD & VELVET JASMINE",
-    subtitle: "Crafted for Lasting Elegance • 100ml Eau de Perfume",
-    badge: "SIGNATURE SCENTS",
+    title: "ELAURA PERFUMES",
+    subtitle: "Long-Lasting Fragrance — Order Easily on WhatsApp",
+    badge: "SIGNATURE PERFUME",
     buttonText: "Shop Perfumes",
-    image: "/images/products/elaura-perfume-rose-oud.jpg",
-  },
-  {
-    title: "AMBER NOIR & EVENING EDIT",
-    subtitle: "Free Delivery on Orders Above Rs. 3,500 • Cash on Delivery",
-    badge: "LUXURY BOUTIQUE",
-    buttonText: "View Collection",
-    image: "/images/products/elaura-perfume-amber-noir.jpg",
+    image: "https://api.elaurabyelaf.pk/upload/image/6b2cc8772d7418c6a14aa1ca",
   },
 ];
 
@@ -53,7 +46,7 @@ export const ProductBanner = () => {
 
   const handleWhatsAppClick = () => {
     const text = encodeURIComponent(
-      `Assalam-o-Alaikum ELAURA! I want to order Women's Bags & Perfumes via Cash on Delivery.`
+      `Assalam-o-Alaikum ELAURA! I want to order from your collection.`
     );
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
   };
@@ -78,23 +71,26 @@ export const ProductBanner = () => {
         alignItems: 'center',
       }}
     >
-      {/* Background Image */}
-      <Box
-        component="img"
-        key={slide.image}
-        src={slide.image}
-        alt={slide.title}
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: 'center',
-          transition: 'opacity 0.6s ease',
-        }}
-      />
+      {/* Animated background slides (slow zoom/pan, video feel) */}
+      {SLIDES.map((s, i) => (
+        <Box
+          key={s.image}
+          component="img"
+          src={s.image}
+          alt={s.title}
+          sx={{
+            position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+            objectFit: 'cover', objectPosition: 'center',
+            opacity: current === i ? 1 : 0,
+            transition: 'opacity 1.2s ease',
+            animation: current === i ? 'elauraKenBurns 6s ease-out forwards' : 'none',
+            '@keyframes elauraKenBurns': {
+              '0%': { transform: 'scale(1) translateX(0)' },
+              '100%': { transform: 'scale(1.15) translateX(-1.5%)' },
+            },
+          }}
+        />
+      ))}
 
       {/* Clean Subtle Gradient Overlay for Text Readability */}
       <Box
@@ -114,9 +110,15 @@ export const ProductBanner = () => {
 
       {/* Simple, Punchy Content */}
       <Stack
+        key={current}
         sx={{
           position: 'relative',
           zIndex: 2,
+          animation: 'elauraSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
+          '@keyframes elauraSlideUp': {
+            '0%': { opacity: 0, transform: 'translateY(36px)' },
+            '100%': { opacity: 1, transform: 'translateY(0)' },
+          },
           px: { xs: 3, sm: 6, md: 8 },
           maxWidth: { xs: '100%', sm: '580px' },
           color: '#FFFFFF',

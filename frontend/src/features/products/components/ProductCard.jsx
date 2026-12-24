@@ -84,12 +84,15 @@ export const ProductCard = ({
         border: '1px solid #EAE6DF',
         borderRadius: '10px',
         backgroundColor: '#FFFFFF',
-        transition: 'all 0.3s ease',
+        transition: 'all 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
         '&:hover': {
           borderColor: '#C89B3C',
-          boxShadow: '0 8px 24px rgba(74, 25, 44, 0.1)',
-          transform: 'translateY(-4px)',
+          boxShadow: '0 18px 40px rgba(74, 25, 44, 0.22)',
+          transform: 'translateY(-8px)',
         },
+        '&:hover .elaura-card-img': { transform: 'scale(1.14) rotate(1deg)' },
+        '&:hover .elaura-card-shine': { transform: 'translateX(220%) skewX(-18deg)' },
+        '&:hover .elaura-card-view': { opacity: 1, transform: 'translateY(0)' },
       }}
       onClick={() => navigate(`/product-details/${id}`)}
     >
@@ -103,13 +106,18 @@ export const ProductCard = ({
         }}
       >
         <img
+          className="elaura-card-img"
           width={'100%'}
-          style={{ aspectRatio: '1/1', objectFit: 'cover' }}
+          style={{ aspectRatio: '1/1', objectFit: 'cover', display: 'block', transition: 'transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)' }}
           height={'100%'}
           src={thumbnail}
           alt={`${title} - ELAURA`}
           loading="lazy"
         />
+        <Box className="elaura-card-shine" sx={{ position: 'absolute', top: 0, bottom: 0, width: '45%', left: '-60%', zIndex: 1, pointerEvents: 'none', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)', transition: 'transform 0.9s ease' }} />
+        {!isAdminCard && (
+          <Box className="elaura-card-view" sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 1, py: 0.8, textAlign: 'center', color: '#fff', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08rem', background: 'linear-gradient(transparent, rgba(74,25,44,0.85))', opacity: 0, transform: 'translateY(100%)', transition: 'all 0.45s ease', pointerEvents: 'none' }}>VIEW PRODUCT</Box>
+        )}
         {!isAdminCard && (
           <Box sx={{ position: 'absolute', top: 6, right: 6, zIndex: 2 }}>
             <Checkbox
