@@ -3,6 +3,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { verifyAdmin } = require('../middleware/VerifyAdmin');
+const Image = require('../models/Image');
 
 const router = express.Router();
 
@@ -36,41 +37,44 @@ const fileFilter = (req, file, cb) => {
 };
 
 const upload = multer({
-  storage: cloudinaryConfigured
-    ? multer.memoryStorage()
-    : multer.diskStorage({
-        destination: function (req, file, cb) {
-          const uploadPath = path.join(__dirname, '..', 'uploads');
-          if (!fs.existsSync(uploadPath)) {
-            fs.mkdirSync(uploadPath, { recursive: true });
-          }
-          cb(null, uploadPath);
-        },
-        filename: function (req, file, cb) {
-          const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-          const ext = path.extname(file.originalname).toLowerCase();
-          cb(null, 'elaura-' + uniqueSuffix + ext);
-        },
-      }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: fileFilter,
 });
 
 async function storeImage(req, file) {
   if (cloudinaryConfigured) {
-    const result = await new Promise((resolve, reject) => {
-      const stream = cloudinary.uploader.upload_stream(
-        { folder: 'elaura/products', resource_type: 'image' },
-        (error, uploaded) => (error ? reject(error) : resolve(uploaded))
-      );
-      stream.end(file.buffer);
-    });
-    return result.secure_url;
+    try {
+      const result = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          { folder: 'elaura/products', resource_type: 'image' },
+          (error, uploaded) => (error ? reject(error) : resolve(uploaded))
+        );
+        stream.end(file.buffer);
+      });
+      return result.secure_url;
+    } catch (err) {
+      console.log('Cloudinary upload failed, storing in database:', err.message);
+    }
   }
+  const image = await Image.create({ data: file.buffer, contentType: file.mimetype });
   const baseUrl =
-    process.env.PUBLIC_BASE_URL || `${req.protocol}://${req.get('host')}`;
-  return `${baseUrl}/uploads/${file.filename}`;
+    (process.env.PUBLIC_BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+  return `${baseUrl}/upload/image/${image._id}`;
 }
+
+// GET /upload/image/:id - public product photo stored in MongoDB
+router.get('/image/:id', async (req, res) => {
+  try {
+    const image = await Image.findById(req.params.id);
+    if (!image) return res.status(404).json({ message: 'Image not found' });
+    res.set('Content-Type', image.contentType);
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    return res.send(image.data);
+  } catch (err) {
+    return res.status(404).json({ message: 'Image not found' });
+  }
+});
 
 // POST /upload/single - admin only
 router.post('/single', verifyAdmin, upload.single('image'), async (req, res) => {
