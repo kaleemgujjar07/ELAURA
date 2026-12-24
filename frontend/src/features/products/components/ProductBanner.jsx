@@ -4,6 +4,7 @@ import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { WHATSAPP_NUMBER } from '../../../constants';
+import { SLIDE_JEWELLERY, SLIDE_BAGS, SLIDE_WATCHES } from '../../../assets/modelSlides';
 
 // Three animated showcase slides using the owner's real product photos
 const SLIDES = [
@@ -12,21 +13,21 @@ const SLIDES = [
     subtitle: "Pearl Earrings, Rings & Necklace Sets — From Rs. 350",
     badge: "NEW JEWELLERY",
     buttonText: "Shop Jewellery",
-    image: "https://api.elaurabyelaf.pk/upload/image/6b2ccd5ac8367f888e37d4ff",
+    image: SLIDE_JEWELLERY,
   },
   {
     title: "ELAURA BAGS",
     subtitle: "Elegant Totes & Handbags for Every Day",
     badge: "WOMEN'S BAGS",
     buttonText: "Explore Bags",
-    image: "https://api.elaurabyelaf.pk/upload/image/6b2cc8972d7418c6a14aa1d6",
+    image: SLIDE_BAGS,
   },
   {
-    title: "ELAURA PERFUMES",
-    subtitle: "Long-Lasting Fragrance — Order Easily on WhatsApp",
-    badge: "SIGNATURE PERFUME",
-    buttonText: "Shop Perfumes",
-    image: "https://api.elaurabyelaf.pk/upload/image/6b2cc8772d7418c6a14aa1ca",
+    title: "ELAURA WATCHES",
+    subtitle: "Premium Watches for Men & Women — Coming Soon",
+    badge: "LUXURY WATCHES",
+    buttonText: "Explore Collection",
+    image: SLIDE_WATCHES,
   },
 ];
 

@@ -326,6 +326,7 @@ export const ProductList = () => {
                       id={product._id}
                       title={product.title}
                       thumbnail={product.thumbnail}
+                      hoverImage={product.images?.[0]}
                       brand={product.brand?.name || 'ELAURA'}
                       price={product.price}
                       stockQuantity={product.stockQuantity}

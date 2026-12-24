@@ -17,6 +17,7 @@ export const ProductCard = ({
   title,
   price,
   thumbnail,
+  hoverImage,
   brand,
   stockQuantity,
   handleAddRemoveFromWishlist,
@@ -93,6 +94,7 @@ export const ProductCard = ({
         '&:hover .elaura-card-img': { transform: 'scale(1.14) rotate(1deg)' },
         '&:hover .elaura-card-shine': { transform: 'translateX(220%) skewX(-18deg)' },
         '&:hover .elaura-card-view': { opacity: 1, transform: 'translateY(0)' },
+        '&:hover .elaura-card-model': { opacity: 1, transform: 'scale(1.06)' },
       }}
       onClick={() => navigate(`/product-details/${id}`)}
     >
@@ -114,6 +116,10 @@ export const ProductCard = ({
           alt={`${title} - ELAURA`}
           loading="lazy"
         />
+{hoverImage && (
+          <img className="elaura-card-model" src={hoverImage} alt={`${title} worn by model - ELAURA`} loading="lazy"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0, transform: 'scale(1.12)', transition: 'opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)' }} />
+        )}
         <Box className="elaura-card-shine" sx={{ position: 'absolute', top: 0, bottom: 0, width: '45%', left: '-60%', zIndex: 1, pointerEvents: 'none', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)', transition: 'transform 0.9s ease' }} />
         {!isAdminCard && (
           <Box className="elaura-card-view" sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 1, py: 0.8, textAlign: 'center', color: '#fff', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08rem', background: 'linear-gradient(transparent, rgba(74,25,44,0.85))', opacity: 0, transform: 'translateY(100%)', transition: 'all 0.45s ease', pointerEvents: 'none' }}>VIEW PRODUCT</Box>
