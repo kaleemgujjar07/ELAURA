@@ -4,6 +4,8 @@ const path = require('path');
 const fs = require('fs');
 const { verifyAdmin } = require('../middleware/VerifyAdmin');
 const Image = require('../models/Image');
+const heroVideoBase64 = require('../assets/heroVideo');
+let heroVideoBuffer = null;
 
 const router = express.Router();
 
@@ -62,6 +64,28 @@ async function storeImage(req, file) {
     (process.env.PUBLIC_BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
   return `${baseUrl}/upload/image/${image._id}`;
 }
+
+// GET /upload/hero-video - homepage model showcase video
+router.get('/hero-video', (req, res) => {
+  if (!heroVideoBuffer) heroVideoBuffer = Buffer.from(heroVideoBase64, 'base64');
+  const range = req.headers.range;
+  if (range) {
+    const [startStr, endStr] = range.replace(/bytes=/, '').split('-');
+    const start = parseInt(startStr, 10) || 0;
+    const end = endStr ? parseInt(endStr, 10) : heroVideoBuffer.length - 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${heroVideoBuffer.length}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': end - start + 1,
+      'Content-Type': 'video/mp4',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    });
+    return res.end(heroVideoBuffer.subarray(start, end + 1));
+  }
+  res.set('Content-Type', 'video/mp4');
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.send(heroVideoBuffer);
+});
 
 // GET /upload/image/:id - public product photo stored in MongoDB
 router.get('/image/:id', async (req, res) => {

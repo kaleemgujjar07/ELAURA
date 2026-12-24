@@ -39,7 +39,7 @@ export const ProductBanner = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % SLIDES.length);
-    }, 5000);
+    }, 4333);
     return () => clearInterval(timer);
   }, []);
 
@@ -72,7 +72,10 @@ export const ProductBanner = () => {
         alignItems: { xs: 'flex-end', sm: 'center' },
       }}
     >
-      {/* Animated background slides (slow zoom/pan, video feel) */}
+      {/* Model showcase video background */}
+      <Box component="video" src="https://api.elaurabyelaf.pk/upload/hero-video" autoPlay muted loop playsInline preload="auto"
+        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' } }} />
+      {/* Animated background slides (fallback/poster) */}
       {SLIDES.map((s, i) => (
         <Box
           key={s.image}
@@ -82,7 +85,7 @@ export const ProductBanner = () => {
           sx={{
             position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
             objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' },
-            opacity: current === i ? 1 : 0,
+            opacity: 0,
             transition: 'opacity 1.2s ease',
             animation: current === i ? 'elauraKenBurns 6s ease-out forwards' : 'none',
             '@keyframes elauraKenBurns': {
