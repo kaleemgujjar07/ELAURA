@@ -1,5 +1,5 @@
 import { FormHelperText, Stack, TextField, Typography, useMediaQuery, useTheme } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
@@ -25,8 +25,22 @@ export const Login = () => {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm();
+  const emailRef = useRef(null);
+  const passwordRef = useRef(null);
+
+  // Password managers / autofill can fill the DOM inputs without firing
+  // React change events, leaving form state empty. Sync DOM -> form state.
+  useEffect(() => {
+    const sync = () => {
+      if (emailRef.current?.value) setValue('email', emailRef.current.value.trim());
+      if (passwordRef.current?.value) setValue('password', passwordRef.current.value);
+    };
+    const id = setInterval(sync, 400);
+    return () => clearInterval(id);
+  }, [setValue]);
   const navigate = useNavigate();
   const theme = useTheme();
   const is900 = useMediaQuery(theme.breakpoints.down(900));
@@ -113,6 +127,9 @@ export const Login = () => {
             <TextField
               fullWidth
               size="small"
+              type="email"
+              autoComplete="email"
+              inputRef={emailRef}
               {...register('email', {
                 required: 'Email is required',
                 pattern: {
@@ -131,6 +148,8 @@ export const Login = () => {
               type="password"
               size="small"
               fullWidth
+              autoComplete="current-password"
+              inputRef={passwordRef}
               {...register('password', { required: 'Password is required' })}
               placeholder="Password"
               label="Password"
