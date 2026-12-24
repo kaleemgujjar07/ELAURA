@@ -64,12 +64,12 @@ export const ProductBanner = () => {
       sx={{
         position: 'relative',
         width: '100%',
-        height: { xs: '320px', sm: '380px', md: '440px' },
+        height: { xs: '500px', sm: '540px', md: '580px' },
         borderRadius: { xs: 0, sm: '12px' },
         overflow: 'hidden',
         backgroundColor: '#F3F4F6',
         display: 'flex',
-        alignItems: 'center',
+        alignItems: { xs: 'flex-end', sm: 'center' },
       }}
     >
       {/* Animated background slides (slow zoom/pan, video feel) */}
@@ -81,13 +81,13 @@ export const ProductBanner = () => {
           alt={s.title}
           sx={{
             position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
-            objectFit: 'cover', objectPosition: 'center',
+            objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' },
             opacity: current === i ? 1 : 0,
             transition: 'opacity 1.2s ease',
             animation: current === i ? 'elauraKenBurns 6s ease-out forwards' : 'none',
             '@keyframes elauraKenBurns': {
               '0%': { transform: 'scale(1) translateX(0)' },
-              '100%': { transform: 'scale(1.15) translateX(-1.5%)' },
+              '100%': { transform: 'scale(1.08) translateX(-1%)' },
             },
           }}
         />
@@ -120,7 +120,7 @@ export const ProductBanner = () => {
             '0%': { opacity: 0, transform: 'translateY(36px)' },
             '100%': { opacity: 1, transform: 'translateY(0)' },
           },
-          px: { xs: 3, sm: 6, md: 8 },
+          px: { xs: 2.5, sm: 6, md: 8 }, py: { xs: 4, md: 0 },
           maxWidth: { xs: '100%', sm: '580px' },
           color: '#FFFFFF',
         }}
@@ -150,7 +150,7 @@ export const ProductBanner = () => {
           variant="h3"
           sx={{
             fontWeight: 800,
-            fontSize: { xs: '1.8rem', sm: '2.5rem', md: '3rem' },
+            fontSize: { xs: '1.65rem', sm: '2.5rem', md: '3rem' },
             fontFamily: "'Cinzel', 'Playfair Display', serif",
             color: '#FFFFFF',
             letterSpacing: '0.04rem',

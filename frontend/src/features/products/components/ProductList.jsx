@@ -291,10 +291,10 @@ export const ProductList = () => {
                     color="#23141B"
                     sx={{ fontSize: { xs: '1.4rem', sm: '1.8rem' }, fontFamily: "'Cinzel', serif" }}
                   >
-                    Women&apos;s Bags &amp; Signature Perfumes
+                    Jewellery, Bags, Watches &amp; Perfumes
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Effortless Elegance. Signature Scent. • Handbags, Clutches &amp; Eau de Perfume • Free Delivery Above Rs. 3,500
+                    Luxury Accessories for Women &amp; Men • Order Easily on WhatsApp • Cash on Delivery
                   </Typography>
                 </Box>
 

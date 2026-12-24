@@ -64,22 +64,6 @@ export const Navbar = ({ isProductList = false }) => {
 
   return (
     <>
-      {/* Top Store Announcement Bar */}
-      <Box
-        sx={{
-          backgroundColor: '#4A192C',
-          color: '#FAF7F4',
-          py: 0.6,
-          px: 2,
-          textAlign: 'center',
-          fontSize: { xs: '0.72rem', sm: '0.8rem' },
-          fontWeight: 500,
-          letterSpacing: '0.04rem',
-        }}
-      >
-        ✨ Free Delivery Above Rs. 3,500 • Cash on Delivery (COD) Available • WhatsApp Orders: {DISPLAY_PHONE}
-      </Box>
-
       <AppBar
         position="sticky"
         sx={{
