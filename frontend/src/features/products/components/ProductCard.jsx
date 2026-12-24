@@ -9,6 +9,8 @@ import { selectWishlistItems } from '../../wishlist/WishlistSlice';
 import { selectLoggedInUser } from '../../auth/AuthSlice';
 import { addToCartAsync, selectCartItems } from '../../cart/CartSlice';
 import { motion } from 'framer-motion';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { WHATSAPP_NUMBER } from '../../../constants';
 
 export const ProductCard = ({
   id,
@@ -47,6 +49,13 @@ export const ProductCard = ({
     }
     const data = { user: loggedInUser?._id, product: id };
     dispatch(addToCartAsync(data));
+  };
+
+  const handleWhatsAppOrder = (e) => {
+    e.stopPropagation();
+    const link = `${window.location.origin}/product-details/${id}`;
+    const message = `Assalam-o-Alaikum ELAURA! I want to order:\n\n*Product:* ${title}\n*Price:* Rs. ${price?.toLocaleString()}\n*Link:* ${link}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -179,6 +188,33 @@ export const ProductCard = ({
             ''
           )}
         </Stack>
+
+        {!isAdminCard && (
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={handleWhatsAppOrder}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              width: '100%',
+              padding: '8px 12px',
+              borderRadius: '5px',
+              outline: 'none',
+              border: '1px solid #25D366',
+              cursor: 'pointer',
+              backgroundColor: 'rgba(37, 211, 102, 0.08)',
+              color: '#1B5E20',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+            }}
+          >
+            <WhatsAppIcon sx={{ fontSize: 17, color: '#25D366' }} />
+            Order on WhatsApp
+          </motion.button>
+        )}
 
         {stockQuantity <= 10 && stockQuantity > 0 && (
           <FormHelperText sx={{ fontSize: '.75rem', m: 0 }} error>
