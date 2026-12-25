@@ -39,7 +39,7 @@ export const ProductBanner = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % SLIDES.length);
-    }, 4333);
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
@@ -112,117 +112,10 @@ export const ProductBanner = () => {
         }}
       />
 
-      {/* Simple, Punchy Content */}
-      <Stack
-        key={current}
-        sx={{
-          position: 'relative',
-          zIndex: 2,
-          animation: 'elauraSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
-          '@keyframes elauraSlideUp': {
-            '0%': { opacity: 0, transform: 'translateY(36px)' },
-            '100%': { opacity: 1, transform: 'translateY(0)' },
-          },
-          px: { xs: 2.5, sm: 6, md: 8 }, py: { xs: 4, md: 0 },
-          maxWidth: { xs: '100%', sm: '580px' },
-          color: '#FFFFFF',
-        }}
-        spacing={1.5}
-      >
-        {/* Category Badge */}
-        <Box
-          sx={{
-            display: 'inline-block',
-            backgroundColor: '#C89B3C',
-            color: '#1E1418',
-            px: 1.5,
-            py: 0.4,
-            borderRadius: '4px',
-            fontSize: '0.78rem',
-            fontWeight: 700,
-            letterSpacing: '0.1rem',
-            width: 'fit-content',
-            fontFamily: "'Poppins', sans-serif",
-          }}
-        >
-          {slide.badge}
-        </Box>
-
-        {/* Big Bold Title */}
-        <Typography
-          variant="h3"
-          sx={{
-            fontWeight: 800,
-            fontSize: { xs: '1.65rem', sm: '2.5rem', md: '3rem' },
-            fontFamily: "'Cinzel', 'Playfair Display', serif",
-            color: '#FFFFFF',
-            letterSpacing: '0.04rem',
-            lineHeight: 1.15,
-            textShadow: '0 2px 8px rgba(0,0,0,0.4)',
-          }}
-        >
-          {slide.title}
-        </Typography>
-
-        {/* Short, Easy Subtitle */}
-        <Typography
-          sx={{
-            fontSize: { xs: '0.92rem', sm: '1.1rem' },
-            color: '#F3F4F6',
-            fontWeight: 400,
-          }}
-        >
-          {slide.subtitle}
-        </Typography>
-
-        {/* Action Buttons */}
-        <Stack direction="row" spacing={1.5} pt={1} flexWrap="wrap" useFlexGap>
-          <Button
-            onClick={scrollToProducts}
-            variant="contained"
-            size="medium"
-            sx={{
-              backgroundColor: '#FFFFFF',
-              color: '#111827',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              px: 3,
-              py: 1,
-              borderRadius: '6px',
-              textTransform: 'none',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.15)',
-              '&:hover': {
-                backgroundColor: '#F3F4F6',
-                color: '#000000',
-              },
-            }}
-          >
-            {slide.buttonText} ↓
-          </Button>
-
-          <Button
-            onClick={handleWhatsAppClick}
-            variant="contained"
-            size="medium"
-            startIcon={<WhatsAppIcon />}
-            sx={{
-              backgroundColor: '#25D366',
-              color: '#FFFFFF',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              px: 2.5,
-              py: 1,
-              borderRadius: '6px',
-              textTransform: 'none',
-              '&:hover': {
-                backgroundColor: '#1EBE5D',
-              },
-            }}
-          >
-            Order on WhatsApp
-          </Button>
-        </Stack>
-      </Stack>
+      <Button onClick={handleWhatsAppClick} variant="contained" startIcon={<WhatsAppIcon />}
+        sx={{position:'absolute', left:{xs:20,md:72}, bottom:28, zIndex:3, backgroundColor:'#25D366', color:'#fff', fontWeight:700, textTransform:'none', borderRadius:'6px', px:2.5, py:1, '&:hover':{backgroundColor:'#1EBE5D'}}}>
+        Order on WhatsApp
+      </Button>
 
       {/* Prev / Next Controls */}
       <IconButton
