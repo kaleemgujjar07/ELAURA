@@ -85,6 +85,17 @@ export const Navbar = ({ isProductList = false }) => {
           {/* Brand Logo */}
           <BrandLogo height={isMobile ? 36 : 54} />
 
+          {/* Category links — click filters that category on homepage */}
+          <Stack direction="row" spacing={{ sm: 2, md: 4 }} sx={{ display: { xs: 'none', md: 'flex' } }}>
+            {['Bags', 'Jewellery', 'Watches', 'Perfume'].map((label) => (
+              <Button key={label} onClick={() => navigate(`/?cat=${label}`)}
+                sx={{ color: '#23141B', fontWeight: 700, fontSize: '0.95rem', letterSpacing: 0.5, textTransform: 'none',
+                  '&:hover': { color: '#C89B3C', backgroundColor: 'transparent' } }}>
+                {label}
+              </Button>
+            ))}
+          </Stack>
+
           {/* Right Action Icons & Auth Controls */}
           <Stack direction="row" alignItems="center" spacing={{ xs: 0.25, sm: 2 }}>
             {/* Filter Button on Product List Page */}
@@ -228,6 +239,15 @@ export const Navbar = ({ isProductList = false }) => {
             )}
           </Stack>
         </Toolbar>
+        <Stack direction="row" justifyContent="center" spacing={1} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto' }}>
+          {['All', 'Bags', 'Jewellery', 'Watches', 'Perfume'].map((label) => (
+            <Button key={label} size="small" onClick={() => navigate(label === 'All' ? '/' : `/?cat=${label}`)}
+              sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.85rem', textTransform: 'none', whiteSpace: 'nowrap',
+                border: '1px solid #e8cf9a', borderRadius: '20px', px: 1.6 }}>
+              {label}
+            </Button>
+          ))}
+        </Stack>
       </AppBar>
     </>
   );

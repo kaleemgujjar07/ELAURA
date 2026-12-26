@@ -54,7 +54,7 @@ import { SLIDE_JEWELLERY, SLIDE_BAGS, SLIDE_WATCHES } from '../../../assets/mode
 import { ELAURA_LOGO } from '../../../assets/elauraLogo';
 import ClearIcon from '@mui/icons-material/Clear';
 import Lottie from 'lottie-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const sortOptions = [
   { name: 'Price: Low to High', sort: 'price', order: 'asc' },
@@ -83,10 +83,19 @@ export const ProductList = () => {
     }
     document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+  // Navbar category link: /?cat=Bags etc.
+  useEffect(() => {
+    const cat = new URLSearchParams(location.search).get('cat');
+    if (!cat || categories.length === 0) return;
+    const h = highlights.find((x) => x.label === cat);
+    if (h) handleHighlight(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search, categories.length]);
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(null);
   const theme = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const is1200 = useMediaQuery(theme.breakpoints.down(1200));
   const is800 = useMediaQuery(theme.breakpoints.down(800));
