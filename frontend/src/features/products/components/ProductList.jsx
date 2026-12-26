@@ -83,14 +83,6 @@ export const ProductList = () => {
     }
     document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  // Navbar category link: /?cat=Bags etc.
-  useEffect(() => {
-    const cat = new URLSearchParams(location.search).get('cat');
-    if (!cat || categories.length === 0) return;
-    const h = highlights.find((x) => x.label === cat);
-    if (h) handleHighlight(h);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.search, categories.length]);
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(null);
   const theme = useTheme();
@@ -107,6 +99,14 @@ export const ProductList = () => {
   const brands = useSelector(selectBrands) || [];
   const categories = useSelector(selectCategories) || [];
   const products = useSelector(selectProducts) || [];
+  // Navbar category link: /?cat=Bags etc.
+  useEffect(() => {
+    const cat = new URLSearchParams(location.search).get('cat');
+    if (!cat || categories.length === 0) return;
+    const h = highlights.find((x) => x.label === cat);
+    if (h) handleHighlight(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search, categories.length]);
   const totalResults = useSelector(selectProductTotalResults) || 0;
   const loggedInUser = useSelector(selectLoggedInUser);
 
