@@ -430,34 +430,6 @@ export const ProductDetails = () => {
                     {product?.description}
                   </Typography>
 
-                  {/* Edition / Size Options */}
-                  <Box>
-                    <Typography variant="body2" fontWeight={600} mb={1}>
-                      {isPerfume ? 'Bottle Volume:' : 'Edition / Size:'}
-                    </Typography>
-                    <Stack direction="row" spacing={1} flexWrap="wrap">
-                      {sizeOptions.map((size) => (
-                        <Box
-                          key={size}
-                          onClick={() => handleSizeSelect(size)}
-                          sx={{
-                            px: 1.8,
-                            py: 0.8,
-                            borderRadius: '6px',
-                            border: selectedSize === size ? '2px solid #4A192C' : '1px solid #CCC',
-                            backgroundColor: selectedSize === size ? '#4A192C' : '#FAF7F4',
-                            color: selectedSize === size ? '#FAF7F4' : '#23141B',
-                            fontSize: '0.85rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {size}
-                        </Box>
-                      ))}
-                    </Stack>
-                  </Box>
-
                   {/* Quantity & Action Buttons */}
                   {!loggedInUser?.isAdmin && (
                     <Stack spacing={2} pt={1}>
@@ -552,6 +524,7 @@ export const ProductDetails = () => {
                       backgroundColor: '#FAF7F4',
                       borderRadius: '8px',
                       p: 2,
+                      pr: { xs: 9, sm: 2 },
                       spacing: 1.5,
                       border: '1px solid #EAE6DF',
                     }}
@@ -565,7 +538,7 @@ export const ProductDetails = () => {
                     <Stack direction="row" spacing={1.5} alignItems="center" mt={1}>
                       <CachedOutlinedIcon sx={{ color: '#4A192C', fontSize: 22 }} />
                       <Typography variant="caption" color="#23141B">
-                        <strong>Quality Guaranteed:</strong> Authentic luxury craftsmanship &amp; scents • 7-day exchange
+                        <strong>Quality Guaranteed:</strong> Authentic Elaura quality • 7-day exchange
                       </Typography>
                     </Stack>
                   </Stack>
