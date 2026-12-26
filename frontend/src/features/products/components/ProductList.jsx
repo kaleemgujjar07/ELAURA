@@ -32,7 +32,7 @@ import { selectBrands } from '../../brands/BrandSlice';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import { selectCategories } from '../../categories/CategoriesSlice';
+import { selectCategories, fetchAllCategoriesAsync } from '../../categories/CategoriesSlice';
 import Pagination from '@mui/material/Pagination';
 import { ITEMS_PER_PAGE } from '../../../constants';
 import {
@@ -118,6 +118,7 @@ export const ProductList = () => {
   const isProductFilterOpen = useSelector(selectProductIsFilterOpen);
 
   const dispatch = useDispatch();
+  useEffect(() => { dispatch(fetchAllCategoriesAsync()); }, [dispatch]);
 
   const handleBrandFilters = (e) => {
     const filterSet = new Set(filters.brand);
@@ -149,7 +150,7 @@ export const ProductList = () => {
 
   useEffect(() => {
     const finalFilters = { ...filters };
-    finalFilters['pagination'] = { page: page, limit: ITEMS_PER_PAGE };
+    finalFilters['pagination'] = { page: page, limit: activeHighlight !== 'All' ? 60 : ITEMS_PER_PAGE };
     finalFilters['sort'] = sort;
 
     if (!loggedInUser?.isAdmin) {
@@ -157,7 +158,7 @@ export const ProductList = () => {
     }
 
     dispatch(fetchProductsAsync(finalFilters));
-  }, [filters, page, sort, dispatch, loggedInUser]);
+  }, [filters, page, sort, dispatch, loggedInUser, activeHighlight]);
 
   const handleAddRemoveFromWishlist = (e, productId) => {
     if (!loggedInUser) {

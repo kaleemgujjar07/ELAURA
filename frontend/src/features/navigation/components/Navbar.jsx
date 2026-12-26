@@ -22,6 +22,14 @@ import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettin
 import { selectProductIsFilterOpen, toggleFilters } from '../../products/ProductSlice';
 import { BrandLogo } from '../../../assets/BrandLogo';
 import { DISPLAY_PHONE } from '../../../constants';
+import { SLIDE_JEWELLERY, SLIDE_BAGS, SLIDE_WATCHES } from '../../../assets/modelSlides';
+import { ELAURA_LOGO } from '../../../assets/elauraLogo';
+const NAV_CATS = [
+  { label: 'Bags', img: SLIDE_BAGS },
+  { label: 'Jewellery', img: SLIDE_JEWELLERY },
+  { label: 'Watches', img: SLIDE_WATCHES },
+  { label: 'Perfume', img: ELAURA_LOGO },
+];
 
 export const Navbar = ({ isProductList = false }) => {
   const [anchorElUser, setAnchorElUser] = React.useState(null);
@@ -87,10 +95,11 @@ export const Navbar = ({ isProductList = false }) => {
 
           {/* Category links — click filters that category on homepage */}
           <Stack direction="row" spacing={{ sm: 2, md: 4 }} sx={{ display: { xs: 'none', md: 'flex' } }}>
-            {['Bags', 'Jewellery', 'Watches', 'Perfume'].map((label) => (
+            {NAV_CATS.map(({ label, img }) => (
               <Button key={label} onClick={() => navigate(`/?cat=${label}`)}
                 sx={{ color: '#23141B', fontWeight: 700, fontSize: '0.95rem', letterSpacing: 0.5, textTransform: 'none',
                   '&:hover': { color: '#C89B3C', backgroundColor: 'transparent' } }}>
+                <Box component="img" src={img} alt={label} sx={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 1 }} />
                 {label}
               </Button>
             ))}
@@ -240,10 +249,11 @@ export const Navbar = ({ isProductList = false }) => {
           </Stack>
         </Toolbar>
         <Stack direction="row" justifyContent="center" spacing={1} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto' }}>
-          {['All', 'Bags', 'Jewellery', 'Watches', 'Perfume'].map((label) => (
+          {[{ label: 'All', img: ELAURA_LOGO }, ...NAV_CATS].map(({ label, img }) => (
             <Button key={label} size="small" onClick={() => navigate(label === 'All' ? '/' : `/?cat=${label}`)}
               sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.85rem', textTransform: 'none', whiteSpace: 'nowrap',
-                border: '1px solid #e8cf9a', borderRadius: '20px', px: 1.6 }}>
+                border: '1px solid #e8cf9a', borderRadius: '20px', px: 1.2 }}>
+              <Box component="img" src={img} alt={label} sx={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 0.7 }} />
               {label}
             </Button>
           ))}
