@@ -38,6 +38,9 @@ import {
   JAZZCASH_TITLE,
   EASYPAISA_NUMBER,
   EASYPAISA_TITLE,
+  BANK_NAME,
+  BANK_TITLE,
+  BANK_IBAN,
 } from '../../../constants';
 import { toast } from 'react-toastify';
 import { motion } from 'framer-motion';
@@ -370,10 +373,10 @@ export const Checkout = () => {
                 />
                 <Box>
                   <Typography fontWeight={600} fontSize="0.95rem">
-                    📱 JazzCash / EasyPaisa (Mobile Transfer)
+                    📱 Easypaisa (Mobile Transfer)
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
-                    Send directly from your JazzCash or EasyPaisa app
+                    Send directly from your Easypaisa app
                   </Typography>
                 </Box>
               </Stack>
@@ -389,10 +392,10 @@ export const Checkout = () => {
                   }}
                 >
                   <Typography variant="body2" fontWeight={600} color="#4A192C">
-                    JazzCash / EasyPaisa Account:
+                    Easypaisa Account:
                   </Typography>
                   <Typography variant="body2" color="text.primary">
-                    • Account #: <strong>{JAZZCASH_NUMBER}</strong> ({JAZZCASH_TITLE})
+                    • Easypaisa #: <strong>{EASYPAISA_NUMBER}</strong> ({EASYPAISA_TITLE})
                   </Typography>
                   <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>
                     After placing the order, send payment to the number above and share the screenshot on WhatsApp for immediate confirmation.
@@ -405,8 +408,6 @@ export const Checkout = () => {
             <Box
               onClick={() => setSelectedPaymentMethod('CARD')}
               sx={{
-                display: 'flex',
-                alignItems: 'center',
                 p: 1.5,
                 borderRadius: '6px',
                 border:
@@ -422,12 +423,23 @@ export const Checkout = () => {
               />
               <Box>
                 <Typography fontWeight={600} fontSize="0.95rem">
-                  💳 Debit / Credit Card / Bank Transfer
+                  🏦 Bank Transfer (Allied Bank)
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                  Secure online payment for instant processing
+                  Transfer to our Allied Bank account, share screenshot on WhatsApp
                 </Typography>
               </Box>
+              {selectedPaymentMethod === 'CARD' && (
+                <Box sx={{ mt: 1.5, p: 1.5, borderRadius: '6px', backgroundColor: '#FAF7F4', border: '1px solid #DDD', width: '100%' }}>
+                  <Typography variant="body2" fontWeight={600} color="#4A192C">Bank Account:</Typography>
+                  <Typography variant="body2">• Bank: <strong>{BANK_NAME}</strong></Typography>
+                  <Typography variant="body2">• Account Title: <strong>{BANK_TITLE}</strong></Typography>
+                  <Typography variant="body2" sx={{ wordBreak: 'break-all' }}>• IBAN: <strong>{BANK_IBAN}</strong></Typography>
+                  <Typography variant="caption" color="text.secondary" display="block" mt={0.5}>
+                    After placing the order, transfer payment and share the screenshot on WhatsApp for immediate confirmation.
+                  </Typography>
+                </Box>
+              )}
             </Box>
           </Stack>
         </Paper>

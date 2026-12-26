@@ -19,9 +19,12 @@ export const TIKTOK_URL = 'https://www.tiktok.com/@elaura.by.elaf?_r=1&_t=ZS-9CP
 
 // Local Pakistan Payment Accounts
 export const JAZZCASH_NUMBER = '0333-6523166';
-export const JAZZCASH_TITLE = 'ELAURA';
+export const JAZZCASH_TITLE = 'Muhammad Saqlain';
 export const EASYPAISA_NUMBER = '0333-6523166';
-export const EASYPAISA_TITLE = 'ELAURA';
+export const EASYPAISA_TITLE = 'Muhammad Saqlain';
+export const BANK_NAME = 'Allied Bank';
+export const BANK_TITLE = 'Elaf Iftikhar';
+export const BANK_IBAN = 'PK67ABPA0010007747730036';
 
 // Meta (Facebook & Instagram) Pixel ID
 export const META_PIXEL_ID = 'YOUR_META_PIXEL_ID';
