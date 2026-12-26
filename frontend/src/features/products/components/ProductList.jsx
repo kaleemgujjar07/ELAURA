@@ -50,6 +50,8 @@ import { banner1, banner2, banner3, banner4, loadingAnimation } from '../../../a
 import { resetCartItemAddStatus, selectCartItemAddStatus } from '../../cart/CartSlice';
 import { motion } from 'framer-motion';
 import { ProductBanner } from './ProductBanner';
+import { SLIDE_JEWELLERY, SLIDE_BAGS, SLIDE_WATCHES } from '../../../assets/modelSlides';
+import { ELAURA_LOGO } from '../../../assets/elauraLogo';
 import ClearIcon from '@mui/icons-material/Clear';
 import Lottie from 'lottie-react';
 import { useNavigate } from 'react-router-dom';
@@ -63,6 +65,24 @@ const bannerImages = [banner1, banner3, banner2, banner4];
 
 export const ProductList = () => {
   const [filters, setFilters] = useState({});
+  const [activeHighlight, setActiveHighlight] = useState('All');
+  const highlights = [
+    { label: 'All', img: ELAURA_LOGO, match: null },
+    { label: 'Bags', img: SLIDE_BAGS, match: ['Handbags & Totes', 'Crossbody & Shoulder Bags', 'Clutches & Evening Bags'] },
+    { label: 'Jewellery', img: SLIDE_JEWELLERY, match: ["Women's Jewellery"] },
+    { label: 'Watches', img: SLIDE_WATCHES, match: ['Watches', "Men's Accessories"] },
+    { label: 'Perfume', img: ELAURA_LOGO, match: ["Women's Eau de Perfume", 'Floral & Oud Perfumes'] },
+  ];
+  const handleHighlight = (h) => {
+    setActiveHighlight(h.label);
+    setPage(1);
+    if (!h.match) { setFilters({}); }
+    else {
+      const ids = categories.filter((c) => h.match.includes(c.name)).map((c) => c._id);
+      setFilters({ category: ids });
+    }
+    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(null);
   const theme = useTheme();
@@ -271,9 +291,34 @@ export const ProductList = () => {
 
           <Stack mb={'4rem'}>
             {/* Banner Section - ELAURA Women's Bags & Perfumes */}
-            <Box sx={{ width: '100%', mb: { xs: 2, sm: 4 } }}>
+            <Box sx={{ width: '100%', mb: { xs: 1, sm: 2 } }}>
               <ProductBanner />
             </Box>
+
+            {/* Instagram-style category highlights */}
+            <Stack direction="row" justifyContent="center" spacing={{ xs: 2.5, sm: 5 }} sx={{ py: 2, px: 2, overflowX: 'auto' }}>
+              {highlights.map((h) => (
+                <Stack key={h.label} alignItems="center" spacing={0.8} onClick={() => handleHighlight(h)}
+                  sx={{ cursor: 'pointer', flexShrink: 0, '&:hover .hl-ring': { transform: 'scale(1.06)' } }}>
+                  <Box className="hl-ring" sx={{
+                    width: { xs: 68, sm: 88 }, height: { xs: 68, sm: 88 }, borderRadius: '50%', padding: '3px',
+                    background: activeHighlight === h.label
+                      ? 'linear-gradient(45deg,#C89B3C,#8a6420,#f3d48a)'
+                      : 'linear-gradient(45deg,#e8cf9a,#C89B3C,#e8cf9a)',
+                    transition: 'transform .25s ease',
+                    boxShadow: activeHighlight === h.label ? '0 6px 18px rgba(200,155,60,.55)' : '0 3px 10px rgba(0,0,0,.18)',
+                  }}>
+                    <Box component="img" src={h.img} alt={h.label} sx={{
+                      width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover',
+                      border: '3px solid #fff', display: 'block',
+                    }} />
+                  </Box>
+                  <Typography sx={{ fontSize: { xs: 13, sm: 15 }, fontWeight: activeHighlight === h.label ? 800 : 600, color: '#23141B' }}>
+                    {h.label}
+                  </Typography>
+                </Stack>
+              ))}
+            </Stack>
 
             {/* Main Product Container */}
             <Stack id="products-section" px={{ xs: 2, sm: 3, md: 5 }} mt={2} spacing={3}>
