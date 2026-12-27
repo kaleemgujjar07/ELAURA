@@ -10,8 +10,7 @@ import {
   useMediaQuery,
   useTheme,
   Box,
-  Chip,
-} from '@mui/material';
+  Chip, Skeleton } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -213,15 +212,17 @@ export const ProductList = () => {
   return (
     <>
       {productFetchStatus === 'pending' ? (
-        <Stack
-          width={is500 ? '35vh' : '25rem'}
-          height={'calc(100vh - 4rem)'}
-          justifyContent={'center'}
-          marginRight={'auto'}
-          marginLeft={'auto'}
-        >
-          <Lottie animationData={loadingAnimation} />
-        </Stack>
+        <Box sx={{ maxWidth: '1400px', margin: '0 auto', padding: { xs: '1rem', md: '2rem' } }}>
+          <Grid container spacing={2}>
+            {Array.from({ length: 8 }).map((_, i) => (
+              <Grid item xs={6} sm={4} md={3} key={i}>
+                <Skeleton variant="rectangular" sx={{ aspectRatio: '1/1', borderRadius: '6px' }} />
+                <Skeleton variant="text" sx={{ mt: 1 }} />
+                <Skeleton variant="text" width="60%" />
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
       ) : (
         <>
           {/* Side Drawer Filter */}
