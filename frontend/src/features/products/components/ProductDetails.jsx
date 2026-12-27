@@ -122,6 +122,18 @@ export const ProductDetails = () => {
   useEffect(() => {
     if (product?.title) {
       document.title = `${product.title} | ELAURA`;
+      const ld = {
+        '@context': 'https://schema.org', '@type': 'Product',
+        name: product.title, description: product.description,
+        image: product.thumbnail, category: product.category?.name,
+        brand: { '@type': 'Brand', name: product.brand?.name || 'Elaura by Elaf' },
+        offers: { '@type': 'Offer', priceCurrency: 'PKR', price: product.price,
+          availability: product.stockQuantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          url: `https://www.elaurabyelaf.pk/product-details/${product._id}` },
+      };
+      let el = document.getElementById('product-jsonld');
+      if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'product-jsonld'; document.head.appendChild(el); }
+      el.textContent = JSON.stringify(ld);
       setSelectedSize(isPerfume ? '100ml Eau de Perfume' : 'Standard Boutique Size');
     }
   }, [product, isPerfume]);
