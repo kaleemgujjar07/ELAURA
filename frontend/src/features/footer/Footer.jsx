@@ -206,20 +206,26 @@ export const Footer = () => {
           <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
             Collections
           </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
             Handbags &amp; Totes
           </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
             Crossbody &amp; Shoulder Bags
           </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
             Clutches &amp; Evening Bags
           </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Perfume" sx={linkStyles}>
             Women&apos;s Eau de Perfume
           </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Perfume" sx={linkStyles}>
             Floral &amp; Oud Perfumes
+          </Typography>
+          <Typography component={Link} to="/?cat=Jewellery" sx={linkStyles}>
+            Women&apos;s Jewellery
+          </Typography>
+          <Typography component={Link} to="/?cat=Watches" sx={linkStyles}>
+            Watches
           </Typography>
         </Stack>
 
@@ -311,14 +317,11 @@ export const Footer = () => {
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#4A192C', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
             Cash on Delivery (COD)
           </Box>
-          <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#ED1C24', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
-            JazzCash
-          </Box>
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#00A651', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
             Easypaisa
           </Box>
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#1A2520', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
-            Online Bank Transfer
+            Allied Bank Transfer
           </Box>
         </Stack>
 

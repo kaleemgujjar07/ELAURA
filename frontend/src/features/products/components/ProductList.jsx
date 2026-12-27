@@ -390,9 +390,15 @@ export const ProductList = () => {
                   </Grid>
                 ))}
               </Grid>
+              {products.length === 0 && activeHighlight !== 'All' && (
+                <Stack alignItems="center" spacing={1} py={6}>
+                  <Typography variant="h6" fontWeight={700} color="#4A192C">{activeHighlight} coming soon</Typography>
+                  <Typography variant="body2" color="text.secondary">New {activeHighlight.toLowerCase()} are being added. Order or ask on WhatsApp.</Typography>
+                </Stack>
+              )}
 
               {/* Pagination */}
-              {totalResults > ITEMS_PER_PAGE && (
+              {activeHighlight === 'All' && totalResults > ITEMS_PER_PAGE && (
                 <Stack alignItems={'center'} spacing={1} pt={4}>
                   <Pagination
                     page={page}
