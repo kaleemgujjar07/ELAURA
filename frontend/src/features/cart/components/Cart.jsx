@@ -86,7 +86,7 @@ export const Cart = ({ checkout }) => {
 
             <Stack direction="row" justifyContent={'space-between'}>
               <Typography variant="h6" fontWeight={700} color="#4A192C">
-                Total Payable (COD)
+                Total Payable
               </Typography>
               <Typography variant="h6" fontWeight={700} color="#4A192C">
                 {STORE_CURRENCY} {(subtotal + actualShipping)?.toLocaleString()}

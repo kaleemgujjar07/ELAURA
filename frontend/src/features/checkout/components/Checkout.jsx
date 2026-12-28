@@ -471,7 +471,7 @@ export const Checkout = () => {
         >
           {selectedPaymentMethod === 'COD'
             ? 'Confirm Cash on Delivery Order'
-            : 'Proceed to Payment'}
+            : 'Place Order — Pay via ' + (selectedPaymentMethod === 'JAZZCASH' ? 'Easypaisa' : 'Allied Bank')}
         </LoadingButton>
 
         <Typography variant="caption" color="text.secondary" textAlign="center">
