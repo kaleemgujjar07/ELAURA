@@ -82,13 +82,6 @@ export const Cart = ({ checkout }) => {
               </Typography>
             </Stack>
 
-            <Stack direction="row" justifyContent={'space-between'}>
-              <Typography color="text.secondary">Courier Delivery</Typography>
-              <Typography fontWeight={600} color={actualShipping === 0 ? 'green' : 'inherit'}>
-                {actualShipping === 0 ? 'FREE' : `${STORE_CURRENCY} ${actualShipping}`}
-              </Typography>
-            </Stack>
-
             <Box sx={{ borderTop: '1px solid #EAE6DF', my: 0.5 }} />
 
             <Stack direction="row" justifyContent={'space-between'}>
@@ -152,7 +145,7 @@ export const Cart = ({ checkout }) => {
                 Subtotal: {STORE_CURRENCY} {subtotal?.toLocaleString()}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Delivery charges calculated at checkout • Cash on Delivery available
+                Cash on Delivery available
               </Typography>
             </Box>
 

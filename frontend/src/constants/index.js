@@ -1,5 +1,4 @@
-export const SHIPPING = 250; // Standard Courier Delivery Charges in Pakistan (PKR)
-export const FREE_SHIPPING_THRESHOLD = 3500; // Free delivery above Rs. 3,500
+export const SHIPPING = 0; // No delivery rate charged on website
 export const TAXES = 0; // Prices are inclusive of all taxes
 export const ITEMS_PER_PAGE = 12;
 export const STORE_CURRENCY = 'Rs.';

@@ -58,7 +58,7 @@ export const Footer = () => {
                 Cash on Delivery (COD)
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Delivery charges Rs. 250 nationwide
+                Nationwide delivery across Pakistan
               </Typography>
             </Box>
           </Stack>
