@@ -31,7 +31,6 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import {
   SHIPPING,
-  FREE_SHIPPING_THRESHOLD,
   TAXES,
   STORE_CURRENCY,
   JAZZCASH_NUMBER,
@@ -92,7 +91,7 @@ export const Checkout = () => {
     (acc, item) => item.product.price * item.quantity + acc,
     0
   );
-  const actualShipping = orderTotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING;
+  const actualShipping = SHIPPING;
 
   const theme = useTheme();
   const is900 = useMediaQuery(theme.breakpoints.down(900));

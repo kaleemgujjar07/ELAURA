@@ -8,7 +8,7 @@ import {
 } from '../CartSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { SHIPPING, FREE_SHIPPING_THRESHOLD, TAXES, STORE_CURRENCY } from '../../../constants';
+import { SHIPPING, TAXES, STORE_CURRENCY } from '../../../constants';
 import { toast } from 'react-toastify';
 import { motion } from 'framer-motion';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
@@ -21,7 +21,7 @@ export const Cart = ({ checkout }) => {
   const theme = useTheme();
   const is900 = useMediaQuery(theme.breakpoints.down(900));
 
-  const actualShipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING;
+  const actualShipping = SHIPPING;
 
   const cartItemRemoveStatus = useSelector(selectCartItemRemoveStatus);
   const dispatch = useDispatch();
@@ -124,20 +124,6 @@ export const Cart = ({ checkout }) => {
         </Box>
 
         {/* Free Shipping Progress */}
-        <Box
-          sx={{
-            backgroundColor: subtotal >= FREE_SHIPPING_THRESHOLD ? '#FDF6F8' : '#FBF7ED',
-            p: 1.5,
-            borderRadius: '8px',
-            border: '1px solid #EAE6DF',
-          }}
-        >
-          <Typography variant="body2" fontWeight={600} color="#4A192C">
-            {subtotal >= FREE_SHIPPING_THRESHOLD
-              ? '🎉 Congratulations! You have unlocked FREE Delivery!'
-              : `Add Rs. ${(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString()} more to get FREE Delivery!`}
-          </Typography>
-        </Box>
 
         {/* Cart items */}
         <Stack rowGap={2}>

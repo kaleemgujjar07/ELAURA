@@ -544,7 +544,7 @@ export const ProductDetails = () => {
                     <Stack direction="row" spacing={1.5} alignItems="center">
                       <LocalShippingOutlinedIcon sx={{ color: '#4A192C', fontSize: 22 }} />
                       <Typography variant="caption" color="#23141B">
-                        <strong>Free Delivery:</strong> Above Rs. 3,500 • Cash on Delivery (COD) nationwide
+                        <strong>Delivery:</strong> Rs. 250 nationwide • Cash on Delivery (COD) available
                       </Typography>
                     </Stack>
                     <Stack direction="row" spacing={1.5} alignItems="center" mt={1}>

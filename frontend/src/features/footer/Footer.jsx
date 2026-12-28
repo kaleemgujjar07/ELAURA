@@ -58,7 +58,7 @@ export const Footer = () => {
                 Cash on Delivery (COD)
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Free delivery above Rs. 3,500
+                Delivery charges Rs. 250 nationwide
               </Typography>
             </Box>
           </Stack>
@@ -229,33 +229,6 @@ export const Footer = () => {
           </Typography>
         </Stack>
 
-        {/* Quick Help */}
-        <Stack spacing={1.2}>
-          <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
-            Help &amp; Quick Orders
-          </Typography>
-          <Typography
-            component="a"
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
-            target="_blank"
-            rel="noreferrer"
-            sx={{ ...linkStyles, color: '#25D366', fontWeight: 600 }}
-          >
-            📲 Instant WhatsApp Order
-          </Typography>
-          <Typography component={Link} to="/orders" sx={linkStyles}>
-            📦 Track My Order
-          </Typography>
-          <Typography component={Link} to="/cart" sx={linkStyles}>
-            🛍️ My Shopping Bag
-          </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
-            🚚 Free Delivery Policy
-          </Typography>
-          <Typography component={Link} to="/" sx={linkStyles}>
-            🔄 7-Day Exchange Guarantee
-          </Typography>
-        </Stack>
 
         {/* Contact & Orders */}
         <Stack spacing={1.5} maxWidth={{ xs: '100%', md: '300px' }}>
