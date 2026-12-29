@@ -149,7 +149,7 @@ export const ProductList = () => {
 
   useEffect(() => {
     const finalFilters = { ...filters };
-    finalFilters['pagination'] = { page: page, limit: activeHighlight !== 'All' ? 60 : ITEMS_PER_PAGE };
+    finalFilters['pagination'] = { page: page, limit: activeHighlight !== 'All' ? 200 : ITEMS_PER_PAGE };
     finalFilters['sort'] = sort;
 
     if (!loggedInUser?.isAdmin) {
