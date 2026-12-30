@@ -7,6 +7,7 @@ const initialState={
     productUpdateStatus:'idle',
     productAddStatus:"idle",
     productFetchStatus:"idle",
+    fetchRequestId:null,
     products:[],
     totalResults:0,
     isFilterOpen:false,
@@ -83,15 +84,18 @@ const productSlice=createSlice({
                 state.errors=action.error
             })
 
-            .addCase(fetchProductsAsync.pending,(state)=>{
+            .addCase(fetchProductsAsync.pending,(state,action)=>{
                 state.productFetchStatus='pending'
+                state.fetchRequestId=action.meta.requestId
             })
             .addCase(fetchProductsAsync.fulfilled,(state,action)=>{
+                if(state.fetchRequestId!==action.meta.requestId) return
                 state.productFetchStatus='fullfilled'
                 state.products=action.payload.data
                 state.totalResults=action.payload.totalResults
             })
             .addCase(fetchProductsAsync.rejected,(state,action)=>{
+                if(state.fetchRequestId!==action.meta.requestId) return
                 state.productFetchStatus='rejected'
                 state.errors=action.error
             })
