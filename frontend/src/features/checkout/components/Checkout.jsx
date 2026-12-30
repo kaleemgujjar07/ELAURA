@@ -65,7 +65,7 @@ const PAKISTANI_CITIES = [
 export const Checkout = () => {
   const addresses = useSelector(selectAddresses) || [];
   const [selectedAddress, setSelectedAddress] = useState(addresses[0] || null);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('COD');
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('JAZZCASH');
   const {
     register,
     handleSubmit,
@@ -323,35 +323,6 @@ export const Checkout = () => {
           </Typography>
 
           <Stack spacing={1.5}>
-            {/* Cash on Delivery */}
-            <Box
-              onClick={() => setSelectedPaymentMethod('COD')}
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                p: 1.5,
-                borderRadius: '6px',
-                border:
-                  selectedPaymentMethod === 'COD' ? '2px solid #4A192C' : '1px solid #EAE6DF',
-                backgroundColor: selectedPaymentMethod === 'COD' ? '#FDF6F8' : '#FFFFFF',
-                cursor: 'pointer',
-              }}
-            >
-              <Radio
-                checked={selectedPaymentMethod === 'COD'}
-                value="COD"
-                sx={{ p: 0, mr: 1.5, color: '#4A192C', '&.Mui-checked': { color: '#4A192C' } }}
-              />
-              <Box>
-                <Typography fontWeight={600} fontSize="0.95rem">
-                  💵 Cash on Delivery (COD) — Recommended
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  Pay cash in Pakistani Rupees at your doorstep when receiving the parcel
-                </Typography>
-              </Box>
-            </Box>
-
             {/* JazzCash / EasyPaisa */}
             <Box
               onClick={() => setSelectedPaymentMethod('JAZZCASH')}
@@ -469,9 +440,7 @@ export const Checkout = () => {
             '&:hover': { backgroundColor: '#320F1D' },
           }}
         >
-          {selectedPaymentMethod === 'COD'
-            ? 'Confirm Cash on Delivery Order'
-            : 'Place Order — Pay via ' + (selectedPaymentMethod === 'JAZZCASH' ? 'Easypaisa' : 'Allied Bank')}
+          {'Place Order — Pay via ' + (selectedPaymentMethod === 'JAZZCASH' ? 'Easypaisa' : 'Allied Bank')}
         </LoadingButton>
 
         <Typography variant="caption" color="text.secondary" textAlign="center">

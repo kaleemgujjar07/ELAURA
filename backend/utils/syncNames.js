@@ -27,6 +27,16 @@ exports.syncNames = async () => {
       await product.save();
     }
     if (products.length) console.log('Catalogue names synced to Perfume spelling');
+    // Owner removed Cash on Delivery (2026-12-30): clean product descriptions
+    const codProducts = await Product.find({ description: /Cash on Delivery/i });
+    for (const product of codProducts) {
+      product.description = product.description
+        .replace(/Cash on Delivery available across Pakistan\.?/gi, 'Payment via Easypaisa or Allied Bank transfer.')
+        .replace(/Cash on Delivery available\.?/gi, 'Payment via Easypaisa or Allied Bank transfer.')
+        .replace(/Cash on Delivery/gi, 'Easypaisa / Allied Bank payment');
+      await product.save();
+    }
+    if (codProducts.length) console.log('Removed COD text from products:', codProducts.length);
     // Remove seeded demo products not supplied by the owner (2026-12-24)
     const demo = await Product.deleteMany({ title: { $in: [
       'Elaura Noir Quilted Leather Tote Bag','Elaura Blush Rose Crossbody Bag',

@@ -55,7 +55,7 @@ export const Footer = () => {
             <LocalShippingOutlinedIcon sx={{ color: '#4A192C', fontSize: 32 }} />
             <Box>
               <Typography variant="body2" fontWeight={700} color="#111827">
-                Cash on Delivery (COD)
+                Easypaisa / Allied Bank
               </Typography>
               <Typography variant="caption" color="text.secondary">
                 Nationwide delivery across Pakistan
@@ -288,7 +288,7 @@ export const Footer = () => {
             Payment Options:
           </Typography>
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#4A192C', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 600 }}>
-            Cash on Delivery (COD)
+            Easypaisa / Allied Bank
           </Box>
           <Box sx={{ px: 1.2, py: 0.4, bgcolor: '#00A651', color: '#FFF', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700 }}>
             Easypaisa

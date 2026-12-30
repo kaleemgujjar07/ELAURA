@@ -433,7 +433,7 @@ export const ProductDetails = () => {
                       Rs. {product?.price?.toLocaleString()}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      Inclusive of all taxes • Cash on Delivery available
+                      Inclusive of all taxes • Payment via Easypaisa / Allied Bank
                     </Typography>
                   </Box>
 
@@ -544,7 +544,7 @@ export const ProductDetails = () => {
                     <Stack direction="row" spacing={1.5} alignItems="center">
                       <LocalShippingOutlinedIcon sx={{ color: '#4A192C', fontSize: 22 }} />
                       <Typography variant="caption" color="#23141B">
-                        <strong>Cash on Delivery (COD)</strong> available nationwide
+                        <strong>Payment via Easypaisa / Allied Bank</strong> transfer
                       </Typography>
                     </Stack>
                     <Stack direction="row" spacing={1.5} alignItems="center" mt={1}>

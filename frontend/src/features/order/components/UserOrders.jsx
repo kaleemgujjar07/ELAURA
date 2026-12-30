@@ -86,7 +86,7 @@ export const UserOrders = () => {
                 Your Order History
               </Typography>
               <Typography color={'text.secondary'}>
-                Track courier shipments, Cash on Delivery status, and order details.
+                Track courier shipments, payment status, and order details.
               </Typography>
             </Box>
           </Stack>

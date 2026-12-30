@@ -145,7 +145,7 @@ export const Cart = ({ checkout }) => {
                 Subtotal: {STORE_CURRENCY} {subtotal?.toLocaleString()}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                Cash on Delivery available
+                Payment via Easypaisa / Allied Bank
               </Typography>
             </Box>
 

@@ -350,7 +350,7 @@ export const ProductList = () => {
                     Jewellery, Bags, Watches &amp; Perfumes
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    Luxury Accessories for Women &amp; Men • Order Easily on WhatsApp • Cash on Delivery
+                    Luxury Accessories for Women &amp; Men • Order Easily on WhatsApp • Easypaisa / Bank Transfer
                   </Typography>
                 </Box>
 
