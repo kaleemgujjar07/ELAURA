@@ -65,7 +65,7 @@ export const ProductCard = ({
       mt={is408 ? 2 : 0}
       elevation={0}
       p={{ xs: 1, sm: 2 }}
-      width={is752 ? '100%' : is932 ? '240px' : is1410 ? '280px' : '300px'}
+      width={isAdminCard || is752 ? '100%' : is932 ? '240px' : is1410 ? '280px' : '300px'}
       sx={{
         cursor: 'pointer', boxSizing: 'border-box', height: '100%',
         border: '1px solid #EAE6DF',

@@ -234,9 +234,10 @@ export const AdminDashBoard = () => {
         {/* Product Grid */}
         <Grid container spacing={3}>
           {products.map((product) => (
-            <Grid item key={product._id} xs={12} sm={6} md={4} lg={3}>
+            <Grid item key={product._id} xs={6} sm={6} md={4} lg={3} sx={{ display: 'flex' }}>
               <Stack
                 sx={{
+                  width: '100%', height: '100%',
                   opacity: product.isDeleted ? 0.6 : 1,
                   border: product.isDeleted ? '1px dashed #DB4444' : 'none',
                   borderRadius: '10px',
@@ -255,7 +256,7 @@ export const AdminDashBoard = () => {
                   direction={'row'}
                   spacing={1}
                   justifyContent={'flex-end'}
-                  sx={{ p: 1, mt: -1 }}
+                  sx={{ p: 1, mt: 0.5, width: '100%', boxSizing: 'border-box' }}
                 >
                   <Button
                     size="small"
