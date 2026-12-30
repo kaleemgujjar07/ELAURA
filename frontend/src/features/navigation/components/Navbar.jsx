@@ -248,12 +248,12 @@ export const Navbar = ({ isProductList = false }) => {
             )}
           </Stack>
         </Toolbar>
-        <Stack direction="row" justifyContent="center" spacing={1} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto' }}>
+        <Stack direction="row" justifyContent="flex-start" spacing={0.5} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
           {[{ label: 'All', img: ELAURA_LOGO }, ...NAV_CATS].map(({ label, img }) => (
             <Button key={label} size="small" onClick={() => navigate(label === 'All' ? '/' : `/?cat=${label}`)}
-              sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.85rem', textTransform: 'none', whiteSpace: 'nowrap',
-                border: '1px solid #e8cf9a', borderRadius: '20px', px: 1.2 }}>
-              <Box component="img" src={img} alt={label} sx={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 0.7 }} />
+              sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.75rem', textTransform: 'none', whiteSpace: 'nowrap', minWidth: 0,
+                border: '1px solid #e8cf9a', borderRadius: '20px', px: 0.8, py: 0.4 }}>
+              <Box component="img" src={img} alt={label} sx={{ width: 20, height: 20, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 0.7 }} />
               {label}
             </Button>
           ))}

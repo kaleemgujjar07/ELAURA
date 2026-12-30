@@ -64,24 +64,10 @@ export const ProductCard = ({
       component={isAdminCard ? '' : isWishlistCard ? '' : Paper}
       mt={is408 ? 2 : 0}
       elevation={0}
-      p={2}
-      width={
-        is408
-          ? 'auto'
-          : is488
-          ? '200px'
-          : is608
-          ? '240px'
-          : is752
-          ? '280px'
-          : is932
-          ? '240px'
-          : is1410
-          ? '280px'
-          : '300px'
-      }
+      p={{ xs: 1, sm: 2 }}
+      width={is752 ? '100%' : is932 ? '240px' : is1410 ? '280px' : '300px'}
       sx={{
-        cursor: 'pointer',
+        cursor: 'pointer', boxSizing: 'border-box', height: '100%',
         border: '1px solid #EAE6DF',
         borderRadius: '10px',
         backgroundColor: '#FFFFFF',
@@ -166,7 +152,7 @@ export const ProductCard = ({
           </Typography>
         </Box>
 
-        <Stack direction="row" justifyContent={'space-between'} alignItems={'center'} pt={0.5}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent={'space-between'} alignItems={{ xs: 'stretch', sm: 'center' }} spacing={0.8} pt={0.5}>
           <Typography variant="body1" fontWeight={700} color="#4A192C">
             Rs. {price?.toLocaleString()}
           </Typography>
@@ -183,11 +169,11 @@ export const ProductCard = ({
                   whileTap={{ scale: 0.96 }}
                   onClick={(e) => handleAddToCart(e)}
                   style={{
-                    padding: '6px 12px',
+                    padding: '7px 10px', width: '100%', whiteSpace: 'nowrap',
                     borderRadius: '5px',
                     outline: 'none',
                     border: 'none',
-                    cursor: 'pointer',
+                    cursor: 'pointer', boxSizing: 'border-box', height: '100%',
                     backgroundColor: '#4A192C',
                     color: '#FAF7F4',
                     fontSize: '0.8rem',
@@ -218,7 +204,7 @@ export const ProductCard = ({
               borderRadius: '5px',
               outline: 'none',
               border: '1px solid #25D366',
-              cursor: 'pointer',
+              cursor: 'pointer', boxSizing: 'border-box', height: '100%',
               backgroundColor: 'rgba(37, 211, 102, 0.08)',
               color: '#1B5E20',
               fontSize: '0.82rem',

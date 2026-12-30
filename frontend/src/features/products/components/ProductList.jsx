@@ -307,12 +307,12 @@ export const ProductList = () => {
             </Box>
 
             {/* Instagram-style category highlights */}
-            <Stack direction="row" justifyContent="center" spacing={{ xs: 2.5, sm: 5 }} sx={{ py: 2, px: 2, overflowX: 'auto' }}>
+            <Stack direction="row" justifyContent="center" spacing={{ xs: 1.5, sm: 5 }} sx={{ py: 2, px: 2, overflowX: 'auto' }}>
               {highlights.map((h) => (
                 <Stack key={h.label} alignItems="center" spacing={0.8} onClick={() => handleHighlight(h)}
                   sx={{ cursor: 'pointer', flexShrink: 0, '&:hover .hl-ring': { transform: 'scale(1.06)' } }}>
                   <Box className="hl-ring" sx={{
-                    width: { xs: 68, sm: 88 }, height: { xs: 68, sm: 88 }, borderRadius: '50%', padding: '3px',
+                    width: { xs: 58, sm: 88 }, height: { xs: 58, sm: 88 }, borderRadius: '50%', padding: '3px',
                     background: activeHighlight === h.label
                       ? 'linear-gradient(45deg,#C89B3C,#8a6420,#f3d48a)'
                       : 'linear-gradient(45deg,#e8cf9a,#C89B3C,#e8cf9a)',
@@ -332,7 +332,7 @@ export const ProductList = () => {
             </Stack>
 
             {/* Main Product Container */}
-            <Stack id="products-section" px={{ xs: 2, sm: 3, md: 5 }} mt={2} spacing={3}>
+            <Stack id="products-section" px={{ xs: 1.5, sm: 3, md: 5 }} mt={2} spacing={3}>
               {/* Header Title & Sort Bar */}
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
@@ -375,9 +375,9 @@ export const ProductList = () => {
               </Stack>
 
               {/* Product Grid */}
-              <Grid container spacing={3} justifyContent={{ xs: 'center', sm: 'flex-start' }} sx={{ width: '100%', margin: 0, '& > .MuiGrid-item': { paddingLeft: { xs: 0, sm: 3 } } }}>
+              <Grid container spacing={{ xs: 1.5, sm: 3 }} sx={{ width: '100%', margin: 0 }}>
                 {products.map((product) => (
-                  <Grid item key={product._id} xs={12} sm={6} md={4} lg={3}>
+                  <Grid item key={product._id} xs={6} sm={6} md={4} lg={3} sx={{ display: 'flex' }}>
                     <ProductCard
                       id={product._id}
                       title={product.title}
