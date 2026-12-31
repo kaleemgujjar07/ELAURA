@@ -201,14 +201,13 @@ export const ProductCard = ({
               justifyContent: 'center',
               gap: '6px',
               width: '100%',
-              padding: '8px 12px',
               borderRadius: '5px',
               outline: 'none',
               border: '1px solid #25D366',
               cursor: 'pointer', boxSizing: 'border-box', height: '100%',
               backgroundColor: 'rgba(37, 211, 102, 0.08)',
               color: '#1B5E20',
-              fontSize: '0.78rem', whiteSpace: 'nowrap',
+              fontSize: '0.72rem', whiteSpace: 'nowrap', padding: '8px 4px',
               fontWeight: 700,
             }}
           >

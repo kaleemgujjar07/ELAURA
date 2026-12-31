@@ -22,6 +22,12 @@ import {
 } from '../../constants';
 
 export const Footer = () => {
+  const goToProducts = () => {
+    [400, 1000, 1800].forEach((t) => setTimeout(() => {
+      const el = document.getElementById('products-section');
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' });
+    }, t));
+  };
   const linkStyles = {
     color: '#4B5563',
     fontSize: '0.88rem',
@@ -35,7 +41,7 @@ export const Footer = () => {
   };
 
   return (
-    <Box sx={{ backgroundColor: '#F9FAFB', color: '#111827', pt: 6, pb: 4, borderTop: '1px solid #E5E7EB' }}>
+    <Box sx={{ backgroundColor: '#F9FAFB', color: '#111827', pt: 6, pb: { xs: 11, sm: 4 }, borderTop: '1px solid #E5E7EB' }}>
       {/* 3 Trust Badges */}
       <Box
         sx={{
@@ -206,25 +212,25 @@ export const Footer = () => {
           <Typography variant="subtitle2" fontWeight={700} color="#4A192C" textTransform="uppercase">
             Collections
           </Typography>
-          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" onClick={goToProducts} sx={linkStyles}>
             Handbags &amp; Totes
           </Typography>
-          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" onClick={goToProducts} sx={linkStyles}>
             Crossbody &amp; Shoulder Bags
           </Typography>
-          <Typography component={Link} to="/?cat=Bags" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Bags" onClick={goToProducts} sx={linkStyles}>
             Clutches &amp; Evening Bags
           </Typography>
-          <Typography component={Link} to="/?cat=Perfume" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Perfume" onClick={goToProducts} sx={linkStyles}>
             Women&apos;s Eau de Perfume
           </Typography>
-          <Typography component={Link} to="/?cat=Perfume" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Perfume" onClick={goToProducts} sx={linkStyles}>
             Floral &amp; Oud Perfumes
           </Typography>
-          <Typography component={Link} to="/?cat=Jewellery" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Jewellery" onClick={goToProducts} sx={linkStyles}>
             Women&apos;s Jewellery
           </Typography>
-          <Typography component={Link} to="/?cat=Watches" sx={linkStyles}>
+          <Typography component={Link} to="/?cat=Watches" onClick={goToProducts} sx={linkStyles}>
             Watches
           </Typography>
         </Stack>
