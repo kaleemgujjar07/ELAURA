@@ -378,7 +378,7 @@ export const ProductList = () => {
               </Stack>
 
               {/* Product Grid */}
-              <Grid container spacing={{ xs: 1.5, sm: 3 }} sx={{ width: '100%', margin: 0 }}>
+              <Grid container spacing={{ xs: 1.5, sm: 3 }}>
                 {products.map((product) => (
                   <Grid item key={product._id} xs={6} sm={6} md={4} lg={3} sx={{ display: 'flex' }}>
                     <ProductCard
