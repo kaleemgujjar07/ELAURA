@@ -378,9 +378,9 @@ export const ProductList = () => {
               </Stack>
 
               {/* Product Grid */}
-              <Grid container spacing={{ xs: 1.5, sm: 3 }}>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' }, gap: { xs: 1.5, sm: 3 }, width: '100%', boxSizing: 'border-box' }}>
                 {products.map((product) => (
-                  <Grid item key={product._id} xs={6} sm={6} md={4} lg={3} sx={{ display: 'flex' }}>
+                  <Box key={product._id} sx={{ display: 'flex', minWidth: 0 }}>
                     <ProductCard
                       id={product._id}
                       title={product.title}
@@ -391,9 +391,9 @@ export const ProductList = () => {
                       stockQuantity={product.stockQuantity}
                       handleAddRemoveFromWishlist={handleAddRemoveFromWishlist}
                     />
-                  </Grid>
+                  </Box>
                 ))}
-              </Grid>
+              </Box>
               {products.length === 0 && activeHighlight !== 'All' && (
                 <Stack alignItems="center" spacing={1} py={6}>
                   <Typography variant="h6" fontWeight={700} color="#4A192C">{activeHighlight} coming soon</Typography>
