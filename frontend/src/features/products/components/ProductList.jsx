@@ -80,7 +80,10 @@ export const ProductList = () => {
       const ids = categories.filter((c) => h.match.includes(c.name)).map((c) => c._id);
       setFilters({ category: ids });
     }
-    document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => {
+      const el = document.getElementById('products-section');
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' });
+    }, 350);
   };
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(null);
@@ -332,7 +335,7 @@ export const ProductList = () => {
             </Stack>
 
             {/* Main Product Container */}
-            <Stack id="products-section" px={{ xs: 1.5, sm: 3, md: 5 }} mt={2} spacing={3}>
+            <Stack id="products-section" sx={{ scrollMarginTop: '110px' }} px={{ xs: 1.5, sm: 3, md: 5 }} mt={2} spacing={3}>
               {/* Header Title & Sort Bar */}
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
@@ -345,7 +348,7 @@ export const ProductList = () => {
                     variant="h4"
                     fontWeight={800}
                     color="#23141B"
-                    sx={{ fontSize: { xs: '1.4rem', sm: '1.8rem' }, fontFamily: "'Cinzel', serif" }}
+                    sx={{ fontSize: { xs: '1.15rem', sm: '1.8rem' }, fontFamily: "'Cinzel', serif" }}
                   >
                     Jewellery, Bags, Watches &amp; Perfumes
                   </Typography>
@@ -355,7 +358,7 @@ export const ProductList = () => {
                 </Box>
 
                 <Stack direction="row" spacing={2} alignItems="center">
-                  <FormControl size="small" sx={{ minWidth: '170px' }}>
+                  <FormControl size="small" sx={{ minWidth: { xs: '140px', sm: '170px' } }}>
                     <InputLabel id="sort-dropdown">Sort By</InputLabel>
                     <Select
                       labelId="sort-dropdown"

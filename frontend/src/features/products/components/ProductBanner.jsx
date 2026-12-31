@@ -64,7 +64,7 @@ export const ProductBanner = () => {
       sx={{
         position: 'relative',
         width: '100%',
-        height: { xs: '500px', sm: '540px', md: '580px' },
+        height: { xs: '340px', sm: '480px', md: '580px' },
         borderRadius: { xs: 0, sm: '12px' },
         overflow: 'hidden',
         backgroundColor: '#F3F4F6',
@@ -113,7 +113,7 @@ export const ProductBanner = () => {
       />
 
       <Button onClick={handleWhatsAppClick} variant="contained" startIcon={<WhatsAppIcon />}
-        sx={{position:'absolute', left:{xs:20,md:72}, bottom:28, zIndex:3, backgroundColor:'#25D366', color:'#fff', fontWeight:700, textTransform:'none', borderRadius:'6px', px:2.5, py:1, '&:hover':{backgroundColor:'#1EBE5D'}}}>
+        sx={{position:'absolute', left:{xs:16,md:72}, bottom:{xs:18,md:28}, zIndex:3, backgroundColor:'#25D366', color:'#fff', fontWeight:700, textTransform:'none', borderRadius:'6px', px:2.5, py:1, '&:hover':{backgroundColor:'#1EBE5D'}}}>
         Order on WhatsApp
       </Button>
 

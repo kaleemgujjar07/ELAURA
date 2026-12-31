@@ -138,6 +138,7 @@ export const ProductCard = ({
             fontWeight={600}
             color="#23141B"
             sx={{
+              fontSize: { xs: '0.88rem', sm: '1rem' },
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               display: '-webkit-box',
@@ -207,7 +208,7 @@ export const ProductCard = ({
               cursor: 'pointer', boxSizing: 'border-box', height: '100%',
               backgroundColor: 'rgba(37, 211, 102, 0.08)',
               color: '#1B5E20',
-              fontSize: '0.82rem',
+              fontSize: '0.78rem', whiteSpace: 'nowrap',
               fontWeight: 700,
             }}
           >

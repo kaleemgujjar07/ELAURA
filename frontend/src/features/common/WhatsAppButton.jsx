@@ -17,11 +17,11 @@ export const WhatsAppButton = () => {
         onClick={handleWhatsAppClick}
         sx={{
           position: 'fixed',
-          bottom: { xs: 20, sm: 28 },
-          right: { xs: 20, sm: 28 },
+          bottom: { xs: 16, sm: 28 },
+          right: { xs: 14, sm: 28 },
           zIndex: 9999,
-          width: { xs: 54, sm: 60 },
-          height: { xs: 54, sm: 60 },
+          width: { xs: 50, sm: 60 },
+          height: { xs: 50, sm: 60 },
           borderRadius: '50%',
           backgroundColor: '#25D366',
           color: '#FFFFFF',

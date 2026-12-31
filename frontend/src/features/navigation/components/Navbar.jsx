@@ -84,14 +84,14 @@ export const Navbar = ({ isProductList = false }) => {
         <Toolbar
           sx={{
             py: 1,
-            px: { xs: 1.5, sm: 3, md: 5 },
+            px: { xs: 1, sm: 3, md: 5 },
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
           }}
         >
           {/* Brand Logo */}
-          <BrandLogo height={isMobile ? 36 : 54} />
+          <BrandLogo height={isMobile ? 32 : 54} />
 
           {/* Category links — click filters that category on homepage */}
           <Stack direction="row" spacing={{ sm: 2, md: 4 }} sx={{ display: { xs: 'none', md: 'flex' } }}>
@@ -248,12 +248,12 @@ export const Navbar = ({ isProductList = false }) => {
             )}
           </Stack>
         </Toolbar>
-        <Stack direction="row" justifyContent="flex-start" spacing={0.5} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
+        <Stack direction="row" justifyContent="flex-start" spacing={0.3} sx={{ display: { xs: 'flex', md: 'none' }, pb: 1, px: 1, overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
           {[{ label: 'All', img: ELAURA_LOGO }, ...NAV_CATS].map(({ label, img }) => (
             <Button key={label} size="small" onClick={() => navigate(label === 'All' ? '/' : `/?cat=${label}`)}
-              sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.75rem', textTransform: 'none', whiteSpace: 'nowrap', minWidth: 0,
-                border: '1px solid #e8cf9a', borderRadius: '20px', px: 0.8, py: 0.4 }}>
-              <Box component="img" src={img} alt={label} sx={{ width: 20, height: 20, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 0.7 }} />
+              sx={{ color: '#4A192C', fontWeight: 700, fontSize: '0.68rem', textTransform: 'none', whiteSpace: 'nowrap', minWidth: 0,
+                border: '1px solid #e8cf9a', borderRadius: '20px', px: 0.5, py: 0.35 }}>
+              <Box component="img" src={img} alt={label} sx={{ width: 16, height: 16, borderRadius: '50%', objectFit: 'cover', border: '2px solid #C89B3C', mr: 0.7 }} />
               {label}
             </Button>
           ))}
