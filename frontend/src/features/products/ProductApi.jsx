@@ -35,10 +35,17 @@ export const fetchProducts=async(filters)=>{
         queryString+=`user=${filters.user}&`
     }
     
+    const cacheKey='elaura-products-'+queryString
+    try {
+        const cached=sessionStorage.getItem(cacheKey)
+        if(cached){const c=JSON.parse(cached); if(Date.now()-c.t<300000) return c.v}
+    } catch(e){}
     try {
         const res=await axiosi.get(`/products?${queryString}`)
         const totalResults=await res.headers.get("X-Total-Count")
-        return {data:res.data,totalResults:totalResults}
+        const value={data:res.data,totalResults:totalResults}
+        try{sessionStorage.setItem(cacheKey,JSON.stringify({t:Date.now(),v:value}))}catch(e){}
+        return value
     } catch (error) {
         throw error.response.data
     }

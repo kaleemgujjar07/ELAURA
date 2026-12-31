@@ -73,7 +73,7 @@ export const ProductBanner = () => {
       }}
     >
       {/* Model showcase video background */}
-      <Box component="video" src="https://api.elaurabyelaf.pk/upload/hero-video" autoPlay muted loop playsInline preload="auto"
+      <Box component="video" src="https://api.elaurabyelaf.pk/upload/hero-video" autoPlay muted loop playsInline preload="metadata"
         sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' } }} />
       {/* Animated background slides (fallback/poster) */}
       {SLIDES.map((s, i) => (
