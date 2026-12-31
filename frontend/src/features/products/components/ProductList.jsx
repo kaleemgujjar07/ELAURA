@@ -80,10 +80,10 @@ export const ProductList = () => {
       const ids = categories.filter((c) => h.match.includes(c.name)).map((c) => c._id);
       setFilters({ category: ids });
     }
-    setTimeout(() => {
+    [350, 900, 1600].forEach((t) => setTimeout(() => {
       const el = document.getElementById('products-section');
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' });
-    }, 350);
+    }, t));
   };
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(null);
