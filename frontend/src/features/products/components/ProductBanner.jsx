@@ -64,7 +64,7 @@ export const ProductBanner = () => {
       sx={{
         position: 'relative',
         width: '100%',
-        height: { xs: '340px', sm: '480px', md: '580px' },
+        height: { xs: '230px', sm: '480px', md: '580px' },
         borderRadius: { xs: 0, sm: '12px' },
         overflow: 'hidden',
         backgroundColor: '#F3F4F6',
@@ -74,7 +74,7 @@ export const ProductBanner = () => {
     >
       {/* Model showcase video background */}
       <Box component="video" src="https://api.elaurabyelaf.pk/upload/hero-video" autoPlay muted loop playsInline preload="metadata"
-        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' } }} />
+        sx={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: { xs: 'center', sm: '68% center', md: 'center' } }} />
       {/* Animated background slides (fallback/poster) */}
       {SLIDES.map((s, i) => (
         <Box
@@ -84,7 +84,7 @@ export const ProductBanner = () => {
           alt={s.title}
           sx={{
             position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
-            objectFit: 'cover', objectPosition: { xs: '74% center', sm: '68% center', md: 'center' },
+            objectFit: 'cover', objectPosition: { xs: 'center', sm: '68% center', md: 'center' },
             opacity: 0,
             transition: 'opacity 1.2s ease',
             animation: current === i ? 'elauraKenBurns 6s ease-out forwards' : 'none',
